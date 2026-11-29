@@ -21,6 +21,7 @@ export function SiteHeader({ languageBasePath = "/", languageParams = {}, locale
         ["Destinacije", "#destinations"],
         ["More", "#sea"],
         ["Dnevnik mora", "#citizen-science"],
+        ["Partnerstva", "/partnerships"],
       ]
     : [
         ["Captains", "#captains"],
@@ -28,9 +29,11 @@ export function SiteHeader({ languageBasePath = "/", languageParams = {}, locale
         ["Destinations", "#destinations"],
         ["The Sea", "#sea"],
         ["Sea Log", "#citizen-science"],
+        ["Partnerships", "/partnerships"],
       ];
 
   const sectionHref = (href: string) => {
+    if (href.startsWith("/")) return locale === "cg" ? `${href}?lang=cg` : href;
     return locale === "cg" ? `/?lang=cg${href}` : `/${href}`;
   };
 
