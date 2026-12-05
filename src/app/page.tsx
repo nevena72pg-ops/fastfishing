@@ -184,12 +184,31 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             </div>
             <p className="max-w-xl text-lg leading-8 text-ink/70">{copy.destinations.body}</p>
           </div>
-          <div className="mt-14 grid gap-16 lg:grid-cols-2 lg:gap-8">
+          <p className="mt-7 max-w-3xl text-sm leading-7 text-ink/60">{copy.destinations.note}</p>
+          <div className="mt-12 grid gap-x-7 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
             {destinations.map((destination) => (
-              <div id={destination.slug} key={destination.slug}>
-                <DestinationCard actionLabel={copy.destinations.action} destination={destination} locale={locale} />
+              <div id={destination.slug} className="scroll-mt-28" key={destination.slug}>
+                <DestinationCard
+                  destination={destination}
+                  fishingHeading={copy.destinations.fishingHeading}
+                  guideLabel={copy.destinations.guideLabel}
+                  locale={locale}
+                  pilotLabel={copy.destinations.pilotLabel}
+                />
               </div>
             ))}
+          </div>
+          <div className="mt-12 border-t border-ink/15 pt-6">
+            <p className="max-w-4xl text-sm leading-7 text-ink/65">{copy.destinations.regulationNote}</p>
+            <a
+              className="text-link focus-ring mt-4 inline-flex items-center gap-2"
+              href="https://www.gov.me/clanak/dozvole-za-sportsko-rekreativni-ribolov"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {copy.destinations.regulationAction}
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </section>
 

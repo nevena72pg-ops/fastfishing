@@ -99,31 +99,57 @@ export function StoryCard({ story, featured = false, locale }: StoryCardProps) {
 }
 
 type DestinationCardProps = {
-  actionLabel: string;
   destination: Destination;
   locale: Locale;
+  fishingHeading: string;
+  guideLabel: string;
+  pilotLabel: string;
 };
 
-export function DestinationCard({ destination, locale }: DestinationCardProps) {
+export function DestinationCard({ destination, locale, fishingHeading, guideLabel, pilotLabel }: DestinationCardProps) {
   const name = localise(destination.name, locale);
+  const inBay = destination.slug === "kotor" || destination.slug === "tivat";
+  const sandy = destination.slug === "ulcinj";
 
   return (
-    <article className="group">
-      <PhotoPlaceholder
-        className="aspect-[3/2] min-h-56 sm:min-h-72"
-        image={destination.image ? {
-          alt: localise(destination.image.alt, locale),
-          objectPosition: destination.image.objectPosition,
-          src: destination.image.src,
-        } : undefined}
-        label={localise(destination.imageLabel, locale)}
-        sizes="(min-width: 1024px) 45vw, 100vw"
-        tone={destination.tone}
-      />
-      <div className="grid gap-5 border-b border-ink/18 py-6 sm:grid-cols-[1fr_2fr]">
-        <h3 className="font-serif text-4xl tracking-tight">{name}</h3>
-        <div>
-          <p className="leading-7 text-ink/72">{localise(destination.description, locale)}</p>
+    <article className="flex h-full flex-col border-t border-ink/20 pt-3">
+      {destination.image ? (
+        <PhotoPlaceholder
+          className="aspect-[16/10] min-h-44 sm:min-h-52"
+          image={{
+            alt: localise(destination.image.alt, locale),
+            objectPosition: destination.image.objectPosition,
+            src: destination.image.src,
+          }}
+          label={localise(destination.imageLabel, locale)}
+          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
+          tone={destination.tone}
+        />
+      ) : (
+        <div
+          className={`relative isolate aspect-[16/10] min-h-44 overflow-hidden border border-ink/10 bg-gradient-to-b ${sandy ? "from-[#f5e0be] via-[#c1d3ca] to-[#72a6a6]" : inBay ? "from-[#ccdcd5] via-[#a9c4bc] to-[#53888e]" : "from-[#f1d6bb] via-[#aec9c5] to-[#538b91]"}`}
+          role="img"
+          aria-label={localise(destination.imageLabel, locale)}
+        >
+          <div aria-hidden="true" className="absolute right-[15%] top-[14%] h-[22%] aspect-square rounded-full bg-[#f5e2b8]/85" />
+          <div
+            aria-hidden="true"
+            className={`absolute bottom-[31%] left-0 h-[37%] w-full ${inBay ? "bg-[#6b8c87]" : sandy ? "bg-[#b0ae99]" : "bg-[#829b94]"}`}
+            style={{ clipPath: inBay ? "polygon(0 28%, 23% 0, 52% 72%, 79% 5%, 100% 60%, 100% 100%, 0 100%)" : sandy ? "polygon(0 85%, 38% 68%, 62% 90%, 100% 55%, 100% 100%, 0 100%)" : "polygon(0 82%, 22% 25%, 46% 70%, 65% 10%, 100% 84%, 100% 100%, 0 100%)" }}
+          />
+          <div aria-hidden="true" className="absolute bottom-0 left-0 h-[33%] w-full bg-[#267681]/80" />
+          <div aria-hidden="true" className="absolute bottom-[14%] left-[-4%] h-[12%] w-[110%] rounded-[50%] border-t-2 border-[#f3efe6]/70" />
+          <span className="absolute bottom-4 left-5 font-sans text-[clamp(1.65rem,3vw,2.65rem)] font-bold tracking-tight text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]">{name}</span>
+        </div>
+      )}
+      <div className="flex grow flex-col pt-5">
+        <p className="eyebrow text-rust">{destination.pilot ? pilotLabel : guideLabel}</p>
+        <h3 className="mt-2 font-sans text-[2rem] font-bold tracking-tight text-ink">{name}</h3>
+        <p className="mt-3 text-[0.95rem] leading-7 text-ink/72">{localise(destination.description, locale)}</p>
+        <div className="mt-6 border-t border-ink/15 pt-5">
+          <p className="eyebrow text-moss">{fishingHeading}</p>
+          <p className="mt-3 text-sm font-semibold leading-6 text-ink">{localise(destination.fishingFocus, locale)}</p>
+          <p className="mt-2 text-sm leading-6 text-ink/68">{localise(destination.fishingNote, locale)}</p>
         </div>
       </div>
     </article>
