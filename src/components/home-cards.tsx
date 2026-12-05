@@ -175,9 +175,11 @@ export function DestinationCard({ destination, locale, fishingHeading, catchHead
           <a
             className="focus-ring underline decoration-ink/20 underline-offset-2 hover:text-rust"
             href={destination.image.src}
-            download="FishWithLocals-Ada-Bojana.webp"
+            download={destination.image.src.startsWith("/") ? `FishWithLocals-${destination.slug}.webp` : undefined}
+            target={destination.image.src.startsWith("https://") ? "_blank" : undefined}
+            rel={destination.image.src.startsWith("https://") ? "noopener noreferrer" : undefined}
           >
-            {locale === "cg" ? "Preuzmi fotografiju" : "Download photo"}
+            {locale === "cg" ? (destination.image.src.startsWith("https://") ? "Otvori fotografiju za preuzimanje" : "Preuzmi fotografiju") : (destination.image.src.startsWith("https://") ? "Open photo to download" : "Download photo")}
           </a>
           {" · "}
           {locale === "cg"
