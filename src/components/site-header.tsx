@@ -97,7 +97,16 @@ export function SiteHeader({ languageBasePath = "/", languageParams = {}, locale
               key={language}
               hrefLang={language === "cg" ? "cnr-Latn-ME" : "en"}
             >
-              <span aria-hidden="true">{locales[language].flag}</span> {locales[language].label}
+              <Image
+                src={`/images/flags/${language === "cg" ? "me" : "gb"}.svg`}
+                alt=""
+                aria-hidden="true"
+                width={22}
+                height={16}
+                unoptimized
+                className="h-4 w-[1.4rem] shrink-0 rounded-[2px] object-cover shadow-[0_0_0_1px_rgba(24,49,50,0.18)]"
+              />
+              <span>{locales[language].label}</span>
             </Link>
           ))}
         </div>
@@ -144,7 +153,16 @@ export function SiteHeader({ languageBasePath = "/", languageParams = {}, locale
                     hrefLang={language === "cg" ? "cnr-Latn-ME" : "en"}
                     onClick={closeMobileMenu}
                   >
-                    <span aria-hidden="true">{locales[language].flag}</span> {locales[language].label}
+                    <Image
+                src={`/images/flags/${language === "cg" ? "me" : "gb"}.svg`}
+                alt=""
+                aria-hidden="true"
+                width={22}
+                height={16}
+                unoptimized
+                className="h-4 w-[1.4rem] shrink-0 rounded-[2px] object-cover shadow-[0_0_0_1px_rgba(24,49,50,0.18)]"
+              />
+              <span>{locales[language].label}</span>
                   </Link>
                 ))}
               </div>

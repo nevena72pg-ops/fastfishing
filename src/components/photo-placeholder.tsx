@@ -38,6 +38,7 @@ export function PhotoPlaceholder({
           priority={priority}
           sizes={sizes}
           src={image.src}
+          unoptimized={image.src.startsWith("https://upload.wikimedia.org/")}
           style={{ objectPosition: image.objectPosition ?? "50% 50%" }}
         />
       </div>
