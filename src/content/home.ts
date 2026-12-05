@@ -37,6 +37,7 @@ export type Destination = {
   possibleCatch: Array<LocalisedText & { commonLengthCm: number }>;
   imageLabel: LocalisedText;
   image?: PhotoAsset;
+  imageCredit?: { author: string; sourceUrl: string; license: string; licenseUrl: string };
   tone: PhotoTone;
 };
 
@@ -506,10 +507,9 @@ export const destinations: Destination[] = [
       { en: "White seabream", cg: "Sarag", commonLengthCm: 22 },
       { en: "Common pandora", cg: "Arbun", commonLengthCm: 25 },
     ],
-    imageLabel: {
-      en: "Budva coast illustration, awaiting original photography",
-      cg: "Ilustracija budvanske obale, do originalne fotografije",
-    },
+    imageLabel: { en: "Licensed photo of Old Town Budva, Montenegro", cg: "Licencirana fotografija: Stari grad Budva" },
+    image: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Old_Town_Budva%2C_Montenegro.jpg/960px-Old_Town_Budva%2C_Montenegro.jpg", alt: { en: "Old Town Budva, Montenegro", cg: "Stari grad Budva" }, objectPosition: "50% 50%" },
+    imageCredit: { author: "otrow_photography", sourceUrl: "https://commons.wikimedia.org/wiki/File:Old_Town_Budva,_Montenegro.jpg", license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
     tone: "dusk",
   },
   {
@@ -530,10 +530,9 @@ export const destinations: Destination[] = [
       { en: "Flathead grey mullet", cg: "Cipal", commonLengthCm: 50 },
       { en: "Red mullet", cg: "Barbun", commonLengthCm: 20 },
     ],
-    imageLabel: {
-      en: "Ulcinj coast illustration, awaiting original photography",
-      cg: "Ilustracija ulcinjske obale, do originalne fotografije",
-    },
+    imageLabel: { en: "Licensed photo of Ulcinj Old Town", cg: "Licencirana fotografija: Stari grad Ulcinj" },
+    image: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Ulcinj_stare_miasto.JPG/960px-Ulcinj_stare_miasto.JPG", alt: { en: "Ulcinj Old Town", cg: "Stari grad Ulcinj" }, objectPosition: "50% 50%" },
+    imageCredit: { author: "Klimasp", sourceUrl: "https://commons.wikimedia.org/wiki/File:Ulcinj_stare_miasto.JPG", license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
     tone: "sand",
   },
   {
@@ -554,10 +553,9 @@ export const destinations: Destination[] = [
       { en: "White seabream", cg: "Sarag", commonLengthCm: 22 },
       { en: "Gilthead seabream", cg: "Orada", commonLengthCm: 35 },
     ],
-    imageLabel: {
-      en: "Petrovac coast illustration, awaiting original photography",
-      cg: "Ilustracija Petrovca, do originalne fotografije",
-    },
+    imageLabel: { en: "Licensed photo of Petrovac waterfront and pier", cg: "Licencirana fotografija: Petrovačka obala i ponta" },
+    image: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Petrovac.jpg/1280px-Petrovac.jpg", alt: { en: "Petrovac waterfront and pier", cg: "Petrovačka obala i ponta" }, objectPosition: "50% 50%" },
+    imageCredit: { author: "Raymond Zoller", sourceUrl: "https://commons.wikimedia.org/wiki/File:Petrovac.jpg", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/" },
     tone: "olive",
   },
   {
@@ -578,10 +576,9 @@ export const destinations: Destination[] = [
       { en: "Red mullet", cg: "Barbun", commonLengthCm: 20 },
       { en: "Mediterranean horse mackerel", cg: "Šarun", commonLengthCm: 30 },
     ],
-    imageLabel: {
-      en: "Tivat bay illustration, awaiting original photography",
-      cg: "Ilustracija tivatskog zaliva, do originalne fotografije",
-    },
+    imageLabel: { en: "Licensed photo of Tivat, Montenegro", cg: "Licencirana fotografija: Tivat, Crna Gora" },
+    image: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Montenegro._Tivat_04.jpg/960px-Montenegro._Tivat_04.jpg", alt: { en: "Tivat, Montenegro", cg: "Tivat, Crna Gora" }, objectPosition: "50% 50%" },
+    imageCredit: { author: "Oktoober", sourceUrl: "https://commons.wikimedia.org/wiki/File:Montenegro._Tivat_04.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
     tone: "sea",
   },
   {
@@ -602,10 +599,9 @@ export const destinations: Destination[] = [
       { en: "White seabream", cg: "Sarag", commonLengthCm: 22 },
       { en: "Bogue", cg: "Bukva", commonLengthCm: 20 },
     ],
-    imageLabel: {
-      en: "Kotor bay illustration, awaiting original photography",
-      cg: "Ilustracija Kotorskog zaliva, do originalne fotografije",
-    },
+    imageLabel: { en: "Licensed photo of Kotor and the Bay of Kotor", cg: "Licencirana fotografija: Kotor i Bokokotorski zaliv" },
+    image: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Kotor%2C_Montenegro_%28Unsplash%29.jpg/960px-Kotor%2C_Montenegro_%28Unsplash%29.jpg", alt: { en: "Kotor and the Bay of Kotor", cg: "Kotor i Bokokotorski zaliv" }, objectPosition: "50% 50%" },
+    imageCredit: { author: "photo-nic.co.uk / nic", sourceUrl: "https://commons.wikimedia.org/wiki/File:Kotor,_Montenegro_(Unsplash).jpg", license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
     tone: "stone",
   },
 ];
