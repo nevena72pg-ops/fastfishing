@@ -186,6 +186,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           </div>
           <p className="mt-7 max-w-3xl text-sm leading-7 text-ink/60">{copy.destinations.note}</p>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-ink/60">{copy.destinations.catchNote}</p>
+          <p className="mt-2 max-w-3xl text-xs leading-6 text-ink/55">{copy.destinations.sizeNote}</p>
           <div className="mt-12 grid gap-x-7 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
             {destinations.map((destination) => (
               <div id={destination.slug} className="scroll-mt-28" key={destination.slug}>
@@ -200,6 +201,37 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               </div>
             ))}
           </div>
+          <section aria-labelledby="responsible-catch-heading" className="mt-14 border-y border-ink/15 bg-wash/55 px-6 py-10 sm:px-10">
+            <p className="eyebrow text-rust">{copy.destinations.ethicEyebrow}</p>
+            <h3 className="mt-3 max-w-2xl font-sans text-[clamp(1.8rem,4vw,3.1rem)] font-bold leading-tight tracking-tight" id="responsible-catch-heading">
+              {copy.destinations.ethicHeading}
+            </h3>
+            <p className="mt-4 max-w-3xl text-base leading-8 text-ink/75">{copy.destinations.ethicBody}</p>
+            <a
+              className="text-link focus-ring mt-6 inline-flex items-center gap-2"
+              href="https://www.gov.me/clanak/minimalne-velicine"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {copy.destinations.minimumSizeLabel}<span aria-hidden="true">↗</span>
+            </a>
+          </section>
+          <section aria-labelledby="catch-recipes-heading" className="mt-16">
+            <p className="eyebrow text-rust">{copy.destinations.tableEyebrow}</p>
+            <h3 className="mt-3 max-w-3xl font-sans text-[clamp(1.8rem,4vw,3rem)] font-bold leading-tight tracking-tight" id="catch-recipes-heading">
+              {copy.destinations.tableHeading}
+            </h3>
+            <p className="mt-4 max-w-3xl text-base leading-7 text-ink/70">{copy.destinations.tableBody}</p>
+            <div className="mt-8 grid gap-5 md:grid-cols-3">
+              {copy.destinations.recipes.map((recipe) => (
+                <article className="flex h-full flex-col border-t-2 border-ink/25 bg-sand/35 px-5 pb-7 pt-6" key={recipe.title}>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-rust">{recipe.fish}</p>
+                  <h4 className="mt-3 font-sans text-xl font-bold leading-snug text-ink">{recipe.title}</h4>
+                  <p className="mt-4 text-sm leading-7 text-ink/70">{recipe.steps}</p>
+                </article>
+              ))}
+            </div>
+          </section>
           <div className="mt-12 border-t border-ink/15 pt-6">
             <p className="max-w-4xl text-sm leading-7 text-ink/65">{copy.destinations.regulationNote}</p>
             <a
