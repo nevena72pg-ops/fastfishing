@@ -168,6 +168,23 @@ export function DestinationCard({ destination, locale, fishingHeading, catchHead
           {" · "}{locale === "cg" ? "kadriran prikaz" : "cropped display"}
         </p>
       ) : null}
+      {destination.fwlOwned && destination.image ? (
+        <p className="mt-2 text-[0.7rem] leading-5 text-ink/55">
+          {locale === "cg" ? "Fotografija: FishWithLocals" : "Photo: FishWithLocals"}
+          {" · "}
+          <a
+            className="focus-ring underline decoration-ink/20 underline-offset-2 hover:text-rust"
+            href={destination.image.src}
+            download="FishWithLocals-Ada-Bojana.webp"
+          >
+            {locale === "cg" ? "Preuzmi fotografiju" : "Download photo"}
+          </a>
+          {" · "}
+          {locale === "cg"
+            ? "pri korišćenju navesti izvor: FishWithLocals / fishwithlocals.me"
+            : "credit required: FishWithLocals / fishwithlocals.me"}
+        </p>
+      ) : null}
       <div className="flex grow flex-col pt-5">
         <p className="eyebrow text-rust">{destination.pilot ? pilotLabel : guideLabel}</p>
         <h3 className="mt-2 font-sans text-[2rem] font-bold tracking-tight text-ink">{name}</h3>
