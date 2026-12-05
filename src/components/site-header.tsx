@@ -63,14 +63,14 @@ export function SiteHeader({ languageBasePath = "/", languageParams = {}, locale
           aria-label="FishWithLocals — home"
         >
           <Image
-            src="/images/brand/fwl-compass.svg"
+            src="https://static.metricool.com/planner/202612/8595706-file-8269203604740792034.png"
             alt=""
             aria-hidden="true"
             width={56}
-            height={49}
+            height={56}
             unoptimized
             priority
-            className="h-[46px] w-auto shrink-0 sm:h-[54px]"
+            className="h-[46px] w-[46px] shrink-0 object-contain sm:h-[54px] sm:w-[54px]"
           />
           <span className="whitespace-nowrap font-sans text-[1.05rem] font-bold tracking-tight sm:text-[1.3rem]">
             <span className="text-ink">Fish</span><span className="text-[#007681]">With</span><span className="text-rust">Locals</span>
