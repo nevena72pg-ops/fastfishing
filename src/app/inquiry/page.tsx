@@ -16,7 +16,7 @@ export default async function InquiryPage({ searchParams }: InquiryPageProps) {
   const locale = resolveLocale(params?.lang);
   const captainParam = Array.isArray(params?.captain) ? params?.captain[0] : params?.captain;
   const dateParam = Array.isArray(params?.date) ? params?.date[0] : params?.date;
-  const preferredDate = dateParam && /^\\d{4}-\\d{2}-\\d{2}$/.test(dateParam) ? dateParam : undefined;
+  const preferredDate = dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : undefined;
   const captain = captainParam || (locale === "cg" ? "Izabrani kapetan" : "Selected captain");
   const skipLabel = locale === "cg" ? "Preskoči na sadržaj" : "Skip to content";
 
