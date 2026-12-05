@@ -7,6 +7,7 @@ import type { Locale } from "@/content/i18n";
 type InquiryFormProps = {
   captain: string;
   locale: Locale;
+  preferredDate?: string;
 };
 
 function cgInquiryHeading(captain: string) {
@@ -15,7 +16,7 @@ function cgInquiryHeading(captain: string) {
   return `Pošalji upit kapetanu ${captain}`;
 }
 
-export function InquiryForm({ captain, locale }: InquiryFormProps) {
+export function InquiryForm({ captain, locale, preferredDate }: InquiryFormProps) {
   const [submitted, setSubmitted] = useState(false);
   const [reference, setReference] = useState<string | null>(null);
   const [conversationUrl, setConversationUrl] = useState<string | null>(null);
@@ -140,7 +141,7 @@ export function InquiryForm({ captain, locale }: InquiryFormProps) {
           <div className="grid gap-5 md:grid-cols-2 md:gap-6">
             <label className="grid gap-2 text-sm font-medium">
               {copy.date}
-              <input className={inputClass} min={minDate} name="date" type="date" required />
+              <input className={inputClass} min={minDate} name="date" type="date" defaultValue={preferredDate} required />
             </label>
             <label className="grid gap-2 text-sm font-medium">
               {copy.time}
