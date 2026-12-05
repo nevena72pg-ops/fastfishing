@@ -120,7 +120,7 @@ export const homeCopy = {
         { name: "Cuttlefish", method: "Cuttlefish jigs · sheltered ground", detail: "Another cool-season possibility in areas with the right bottom and conditions." },
       ],
       otherHeading: "Other fish from our waters",
-      otherIntro: "Also known from our coast, though these are not necessarily prime December targets:",
+      otherIntro: "Found along our coast at different times of year, depending on habitat and conditions:",
       otherSpecies: [
         { name: "Black seabream", local: "Kantor", detail: "A seabream found around rocky bottoms and offshore banks." },
         { name: "Wrasse", local: "Smokvica", detail: "A local name used for a colourful wrasse; exact species identification matters." },
@@ -264,7 +264,7 @@ export const homeCopy = {
         { name: "Sipa", method: "Skosavice · zaklonjeno dno", detail: "Još jedna mogućnost u hladnijem periodu, na odgovarajućem terenu." },
       ],
       otherHeading: "Druge ribe našeg mora",
-      otherIntro: "I ove vrste poznajemo sa naše obale, ali nijesu sve karakteristične baš za decembar:",
+      otherIntro: "I ove vrste se sreću na našem primorju, zavisno od doba godine, staništa i uslova:",
       otherSpecies: [
         { name: "Kantor", local: "Black seabream", detail: "Ljuskavka koja se sreće uz stjenovito dno i brakove." },
         { name: "Smokvica", local: "Wrasse", detail: "Lokalni naziv za usnaču; tačna vrsta zavisi od lokalnog imenovanja." },
