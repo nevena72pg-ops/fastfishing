@@ -30,13 +30,13 @@ export function SiteFooter({ locale }: SiteFooterProps) {
           >
             <span className="inline-flex items-center justify-center rounded-full bg-canvas p-1">
               <Image
-                src="/images/brand/fwl-compass.svg"
+                src="https://static.metricool.com/planner/202612/8595706-file-8269203604740792034.png"
                 alt=""
                 aria-hidden="true"
                 width={56}
-                height={49}
+                height={56}
                 unoptimized
-                className="h-12 w-auto shrink-0"
+                className="h-12 w-12 shrink-0 object-contain"
               />
             </span>
             <span className="whitespace-nowrap font-sans text-xl font-bold tracking-tight sm:text-2xl">
