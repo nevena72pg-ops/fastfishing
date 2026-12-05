@@ -32,6 +32,8 @@ export type Destination = {
   name: LocalisedText;
   actionName?: LocalisedText;
   description: LocalisedText;
+  fishingFocus: LocalisedText;
+  fishingNote: LocalisedText;
   imageLabel: LocalisedText;
   image?: PhotoAsset;
   tone: PhotoTone;
@@ -118,6 +120,9 @@ export const homeCopy = {
       note: "Our first captain introductions focus on Bar and Budva. Other places are here to explore as we develop local connections.",
       pilotLabel: "Pilot area",
       guideLabel: "Coastal guide",
+      fishingHeading: "Fishing here",
+      regulationNote: "Fishing methods depend on conditions, permits and local restrictions, including marine protected areas. Check current rules before setting out.",
+      regulationAction: "Sea fishing permits and rules",
       action: "Explore",
     },
     sea: {
@@ -211,6 +216,9 @@ export const homeCopy = {
       note: "Prva povezivanja sa kapetanima razvijamo u Baru i Budvi. Ostala mjesta predstavljamo dok gradimo lokalne kontakte.",
       pilotLabel: "Pilot područje",
       guideLabel: "Vodič kroz obalu",
+      fishingHeading: "Ribolov ovdje",
+      regulationNote: "Tehnike zavise od uslova na moru, dozvola i lokalnih ograničenja, uključujući zaštićena morska područja. Provjeri važeća pravila prije isplovljavanja.",
+      regulationAction: "Dozvole i pravila za ribolov na moru",
       action: "Istraži",
     },
     sea: {
@@ -357,6 +365,11 @@ export const destinations: Destination[] = [
       en: "A working port and a coastline facing the open Adriatic. Early departures, the marina and the rhythm of fishing remain part of everyday life.",
       cg: "Radna luka i obala okrenuta otvorenom Jadranu. Rana isplovljavanja, marina i ribarski ritam dio su svakodnevice.",
     },
+    fishingFocus: { en: "Open sea · trolling · bottom fishing", cg: "Otvoreno more · panula · kančenica" },
+    fishingNote: {
+      en: "Beyond the sheltered harbour, boat fishing opens onto the Adriatic. Sea conditions and the captain's knowledge determine the technique, depth and location.",
+      cg: "U barskom akvatorijumu izlazak van zaklonjene luke otvara mogućnosti za ribolov sa broda. Izbor tehnike, dubine i lokacije diktiraju more i kapetan.",
+    },
     imageLabel: {
       en: "Bar, Montenegro, as seen from the water",
       cg: "Bar, Crna Gora, viđen sa mora",
@@ -379,6 +392,11 @@ export const destinations: Destination[] = [
       en: "Beyond the old town and summer crowds, the waterfront has quieter hours, small boats and a coast best understood from the water.",
       cg: "Iza Starog grada i ljetnje gužve ostaju mirniji sati, mali brodovi i obala koju je vrijedno upoznati sa mora.",
     },
+    fishingFocus: { en: "Rocky coast · islands · jigging", cg: "Stjenovita obala · ostrva · džigovanje" },
+    fishingNote: {
+      en: "Headlands and the waters around Sveti Nikola have varied seabeds. Boat trips may use bottom rigs, trolling or jigging where permitted.",
+      cg: "Rtovi i akvatorijum oko ostrva Sveti Nikola nude različite tipove dna. Ribolov iz barke može uključiti kančenicu, panulu ili džigovanje, gdje je dozvoljeno.",
+    },
     imageLabel: {
       en: "Budva coast illustration, awaiting original photography",
       cg: "Ilustracija budvanske obale, do originalne fotografije",
@@ -391,6 +409,11 @@ export const destinations: Destination[] = [
     description: {
       en: "A southern coastline of long sandy stretches, rocky edges and open horizons. The character of the sea changes towards the mouth of the Bojana.",
       cg: "Južna obala dugih pješčanih plaža, stjenovitih djelova i širokog horizonta. More mijenja karakter prema ušću Bojane.",
+    },
+    fishingFocus: { en: "Sandy bottom · exposed coast", cg: "Pješčano dno · otvorena obala" },
+    fishingNote: {
+      en: "Long beaches and waters towards the Bojana differ from the rocky north. Methods depend on the seabed and weather; fishing in estuaries or restricted areas is not assumed.",
+      cg: "Duga pješčana obala i područje prema Bojani razlikuju se od stjenovitog sjevera. Tehnika se bira prema dnu i vremenu; ne podrazumijeva ribolov u ušću ili zaštićenim zonama.",
     },
     imageLabel: {
       en: "Ulcinj coast illustration, awaiting original photography",
@@ -405,6 +428,11 @@ export const destinations: Destination[] = [
       en: "A smaller bay framed by a waterfront promenade and two islets offshore. A place to slow down and notice how the coast meets the open sea.",
       cg: "Manji zaliv uz šetalište i dva ostrvca pred obalom. Mjesto u kojem se lako primijeti susret zaliva i otvorenog mora.",
     },
+    fishingFocus: { en: "Coves · rocky bottom · light tackle", cg: "Uvale · stjenovito dno · lagani pribor" },
+    fishingNote: {
+      en: "Small-boat fishing may focus on coves and nearby rocky stretches. The Katič marine protected area makes checking boundaries and permitted methods essential.",
+      cg: "Ribolov iz malog broda može biti vezan za uvale i obližnje stjenovite djelove obale. Blizina zaštićenog područja Katič znači da se granice i dozvoljene tehnike moraju provjeriti.",
+    },
     imageLabel: {
       en: "Petrovac coast illustration, awaiting original photography",
       cg: "Ilustracija Petrovca, do originalne fotografije",
@@ -418,6 +446,11 @@ export const destinations: Destination[] = [
       en: "Inside the Bay of Kotor, Tivat brings together local shores, working boats and modern marinas against a mountain backdrop.",
       cg: "U Bokokotorskom zalivu Tivat povezuje lokalnu obalu, radne barke i savremene marine, sa planinama u pozadini.",
     },
+    fishingFocus: { en: "Bay waters · inshore fishing", cg: "Bokokotorski zaliv · priobalni ribolov" },
+    fishingNote: {
+      en: "Sheltered parts of the bay offer an introduction to inshore techniques with a local captain. Navigation lanes, sensitive habitats and restrictions need extra care.",
+      cg: "Zaklonjeniji dio Boke pogodan je za upoznavanje priobalnih tehnika uz lokalnog kapetana. Posebnu pažnju zahtijevaju plovni putevi, osjetljiva staništa i zabrane.",
+    },
     imageLabel: {
       en: "Tivat bay illustration, awaiting original photography",
       cg: "Ilustracija tivatskog zaliva, do originalne fotografije",
@@ -430,6 +463,11 @@ export const destinations: Destination[] = [
     description: {
       en: "Stone quays, steep mountains and enclosed waters give this part of the bay a pace unlike the open Adriatic.",
       cg: "Kamene ponte, strme planine i zatvorene vode daju ovom dijelu Boke ritam drugačiji od otvorenog Jadrana.",
+    },
+    fishingFocus: { en: "Inner bay · small boats · inshore", cg: "Unutrašnji zaliv · male barke · priobalje" },
+    fishingNote: {
+      en: "Currents, vessel traffic and the steep shoreline affect where and how fishing is allowed. Local restrictions come before any proposed fishing spot.",
+      cg: "U unutrašnjem zalivu struje, saobraćaj i reljef obale određuju gdje i kako se smije pecati. Poštovanje lokalnih zabrana važnije je od unaprijed obećanog ribolovnog mjesta.",
     },
     imageLabel: {
       en: "Kotor bay illustration, awaiting original photography",
