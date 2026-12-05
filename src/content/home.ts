@@ -500,7 +500,7 @@ export const destinations: Destination[] = [
     fishingFocus: { en: "Rocky coast · islands · jigging", cg: "Stjenovita obala · ostrva · džigovanje" },
     fishingNote: {
       en: "Headlands and the waters around Sveti Nikola have varied seabeds. Boat trips may use bottom rigs, trolling or jigging where permitted.",
-      cg: "Rtovi i akvatorijum oko ostrva Sveti Nikola nude različite tipove dna. Ribolov iz barke može uključiti kančenicu, panulu ili džigovanje, gdje je dozvoljeno.",
+      cg: "Rtovi i akvatorijum oko ostrva Sveti Nikola nude različite tipove dna. Ribolov iz barke može uključiti kačanicu, panulu ili džigovanje, gdje je dozvoljeno.",
     },
     possibleCatch: [
       { en: "Common dentex", cg: "Zubatac", commonLengthCm: 50 },
