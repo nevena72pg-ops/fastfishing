@@ -18,6 +18,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const locale = resolveLocale(params?.lang);
   const copy = getHomeCopy(locale);
   const htmlLang = locales[locale].htmlLang;
+  const isDecember = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Podgorica",
+    month: "2-digit",
+  }).format(new Date()) === "12";
   const citizenScience = locale === "cg"
     ? {
         eyebrow: "Građanska nauka · Dnevnik mora",
@@ -155,6 +159,30 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             ))}
           </div>
         </section>
+
+        {isDecember ? (
+          <section aria-labelledby="december-fishing-heading" className="bg-wash py-16 md:py-20" id="december-fishing">
+            <div className="page-shell">
+              <div className="section-intro">
+                <div>
+                  <p className="eyebrow text-rust">{copy.seasonalFishing.eyebrow}</p>
+                  <h2 className="section-title mt-4" id="december-fishing-heading">{copy.seasonalFishing.heading}</h2>
+                </div>
+                <p className="max-w-xl self-end text-lg leading-8 text-ink/70">{copy.seasonalFishing.body}</p>
+              </div>
+              <div className="mt-10 grid gap-px overflow-hidden border border-ink/15 bg-ink/10 sm:grid-cols-2 xl:grid-cols-5">
+                {copy.seasonalFishing.species.map((item) => (
+                  <article className="flex h-full flex-col bg-canvas p-5 sm:p-6" key={item.name}>
+                    <h3 className="font-sans text-xl font-bold text-ink">{item.name}</h3>
+                    <p className="mt-3 text-xs font-semibold uppercase tracking-wide leading-5 text-rust">{item.method}</p>
+                    <p className="mt-4 text-sm leading-7 text-ink/70">{item.detail}</p>
+                  </article>
+                ))}
+              </div>
+              <p className="mt-7 max-w-4xl text-sm leading-7 text-ink/65">{copy.seasonalFishing.note}</p>
+            </div>
+          </section>
+        ) : null}
 
         <section aria-labelledby="stories-heading" className="bg-sand py-20 md:py-28" id="stories">
           <div className="page-shell">

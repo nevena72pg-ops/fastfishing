@@ -3,6 +3,7 @@ import type { Captain, Destination, Story } from "@/content/home";
 import { localise, type Locale } from "@/content/i18n";
 import { ArrowIcon, VerifiedIcon } from "@/components/icons";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
+import { CaptainDecemberCalendar } from "@/components/captain-december-calendar";
 
 type CaptainCardProps = {
   actionLabel: string;
@@ -64,6 +65,7 @@ export function CaptainCard({ captain, locale, verifiedLabel }: CaptainCardProps
         <Link className="text-link focus-ring mt-6 inline-flex items-center gap-2" href={inquiryHref}>
           {inquiryLabel} <ArrowIcon className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
+        <CaptainDecemberCalendar captain={name} locale={locale} />
       </div>
     </article>
   );

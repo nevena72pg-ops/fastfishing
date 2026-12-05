@@ -108,6 +108,19 @@ export const homeCopy = {
       verified: "Verified profile",
       action: "Meet the Captain",
     },
+    seasonalFishing: {
+      eyebrow: "Fishing calendar · December",
+      heading: "What can you catch in December?",
+      body: "Winter changes the pace of fishing on the Adriatic. Shorter days, cooler water and weather windows make local knowledge especially important.",
+      species: [
+        { name: "Squid", method: "Eging · squid jigs · dusk and night", detail: "A familiar late-autumn and winter target, from suitable coastal spots or a small boat." },
+        { name: "European seabass", method: "Inshore lures · suitable coastal water", detail: "A winter possibility when sea conditions and local restrictions allow." },
+        { name: "Gilthead seabream", method: "Bottom fishing · appropriate bait", detail: "May be encountered over suitable bottoms, though activity varies with conditions." },
+        { name: "White seabream", method: "Rocky areas · light bottom tackle", detail: "A possible coastal catch where access and fishing are permitted." },
+        { name: "Cuttlefish", method: "Cuttlefish jigs · sheltered ground", detail: "Another cool-season possibility in areas with the right bottom and conditions." },
+      ],
+      note: "A seasonal guide, not a real-time bite forecast or a promise of a catch. The captain checks weather, regulations and the safest route before any trip.",
+    },
     stories: {
       eyebrow: "Things worth remembering",
       heading: "Stories from the water",
@@ -230,6 +243,19 @@ export const homeCopy = {
       note: "Prototip profila: imena, tekst i fotografije biće zamijenjeni nakon stvarnih razgovora i provjere.",
       verified: "Provjeren profil",
       action: "Upoznaj kapetana",
+    },
+    seasonalFishing: {
+      eyebrow: "Ribolovni kalendar · decembar",
+      heading: "Šta se lovi u decembru?",
+      body: "Zimi se mijenja ritam ribolova na Jadranu. Kraći dani, hladnije more i vremenski uslovi čine znanje lokalnog kapetana posebno važnim.",
+      species: [
+        { name: "Lignja", method: "Eging · peškafondo · sumrak i noć", detail: "Prepoznatljiva meta kasne jeseni i zime, sa odgovarajućih mjesta na obali ili iz barke." },
+        { name: "Brancin", method: "Priobalne varalice · pogodan teren", detail: "Mogući zimski ulov kada more i lokalna ograničenja to dozvoljavaju." },
+        { name: "Orada", method: "Ribolov na dnu · odgovarajuća ješka", detail: "Može se naći na odgovarajućem dnu, ali aktivnost zavisi od uslova." },
+        { name: "Šarag", method: "Stjenoviti predjeli · lagani pribor", detail: "Mogući priobalni ulov na mjestima gdje je ribolov dozvoljen." },
+        { name: "Sipa", method: "Skosavice · zaklonjeno dno", detail: "Još jedna mogućnost u hladnijem periodu, na odgovarajućem terenu." },
+      ],
+      note: "Sezonski vodič, ne prognoza za određeni dan niti obećanje ulova. Kapetan prije izlaska provjerava vrijeme, propise i bezbjednu rutu.",
     },
     stories: {
       eyebrow: "Ono što se pamti",
