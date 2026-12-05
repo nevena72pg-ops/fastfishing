@@ -34,6 +34,7 @@ export type Destination = {
   description: LocalisedText;
   fishingFocus: LocalisedText;
   fishingNote: LocalisedText;
+  possibleCatch: Array<LocalisedText & { commonLengthCm: number }>;
   imageLabel: LocalisedText;
   image?: PhotoAsset;
   tone: PhotoTone;
@@ -121,6 +122,33 @@ export const homeCopy = {
       pilotLabel: "Pilot area",
       guideLabel: "Coastal guide",
       fishingHeading: "Fishing here",
+      catchHeading: "Fish you may catch",
+      catchNote: "Examples of species in the surrounding waters, not guaranteed catches. What is available depends on season, habitat, conditions and local rules.",
+      sizeNote: "Figures show commonly reported species lengths from FishBase, not the average catch here or legal minimum size. Species may grow much larger.",
+      minimumSizeLabel: "Check Montenegro's legal minimum sizes",
+      ethicEyebrow: "Care for the catch",
+      ethicHeading: "Take only what you need.",
+      ethicBody: "Keep only fish you can use, and only when the species, season, size and location allow it. Handle fish carefully and release them when appropriate and safe. A good day at sea isn't measured by how full the cooler is.",
+      tableEyebrow: "From sea to plate",
+      tableHeading: "A few ways to cook your catch",
+      tableBody: "Simple ideas for fish that has been legally kept, chilled promptly and safely handled. Cooking is part of the story, not a reason to take more fish.",
+      recipes: [
+        {
+          title: "Sea bream or seabass on the grill",
+          fish: "Gilthead seabream · European seabass",
+          steps: "Clean the fish, brush with olive oil, add lemon, parsley and a little salt. Grill on both sides until fully cooked. Serve with seasonal vegetables."
+        },
+        {
+          title: "Red mullet and pandora in a pan",
+          fish: "Red mullet · Common pandora",
+          steps: "Dry the cleaned fish; dust lightly with flour if you like. Fry in olive oil until fully cooked, then finish with lemon and chopped parsley."
+        },
+        {
+          title: "Baked Atlantic bonito",
+          fish: "Atlantic bonito",
+          steps: "Put portions in a baking dish with olive oil, tomato, garlic and lemon. Bake until cooked through, then serve with herbs and vegetables."
+        },
+      ],
       regulationNote: "Fishing methods depend on conditions, permits and local restrictions, including marine protected areas. Check current rules before setting out.",
       regulationAction: "Sea fishing permits and rules",
       action: "Explore",
@@ -217,6 +245,33 @@ export const homeCopy = {
       pilotLabel: "Pilot područje",
       guideLabel: "Vodič kroz obalu",
       fishingHeading: "Ribolov ovdje",
+      catchHeading: "Ribe koje možeš upecati",
+      catchNote: "Primjeri vrsta iz okolnog akvatorijuma, ne garancija ulova. Sve zavisi od sezone, staništa, uslova na moru i važećih pravila.",
+      sizeNote: "Brojevi su uobičajene dužine vrsta prema bazi FishBase, ne prosjek lokalnog ulova niti zakonska minimalna veličina. Ribe mogu narasti znatno veće.",
+      minimumSizeLabel: "Provjeri zakonske minimalne veličine u Crnoj Gori",
+      ethicEyebrow: "Poštuj svoj ulov",
+      ethicHeading: "Ulovi samo koliko ti treba.",
+      ethicBody: "Zadrži samo ribu koju možeš iskoristiti, i to kada vrsta, sezona, veličina i mjesto ribolova to dozvoljavaju. Sa ulovom postupaj pažljivo, a ribu koju ne zadržavaš pusti kada je to prikladno i bezbjedno. Dobar dan na moru ne mjeri se punom kašetom.",
+      tableEyebrow: "Od mora do tanjira",
+      tableHeading: "Nekoliko načina da spremiš ulov",
+      tableBody: "Jednostavne ideje za ribu koja je zakonito zadržana, brzo rashlađena i pravilno čuvana. Priprema je dio doživljaja, a ne razlog da ulovimo više nego što nam treba.",
+      recipes: [
+        {
+          title: "Orada ili brancin na gradele",
+          fish: "Orada · brancin",
+          steps: "Očišćenu ribu premaži maslinovim uljem, dodaj limun, peršun i malo soli. Ispeci na gradelama s obje strane, dok ne bude potpuno pečena. Posluži uz sezonsko povrće."
+        },
+        {
+          title: "Barbun i arbun na tiganju",
+          fish: "Barbun · arbun",
+          steps: "Očišćenu ribu dobro posuši, po želji blago uvaljaj u brašno i isprži na maslinovom ulju dok ne bude potpuno pečena. Dodaj limun i svježi peršun."
+        },
+        {
+          title: "Palamida iz rerne",
+          fish: "Palamida",
+          steps: "Komade palamide stavi u pleh sa maslinovim uljem, paradajzom, bijelim lukom i limunom. Peci dok riba ne bude potpuno pečena, pa posluži sa začinskim biljem i povrćem."
+        },
+      ],
       regulationNote: "Tehnike zavise od uslova na moru, dozvola i lokalnih ograničenja, uključujući zaštićena morska područja. Provjeri važeća pravila prije isplovljavanja.",
       regulationAction: "Dozvole i pravila za ribolov na moru",
       action: "Istraži",
@@ -370,6 +425,12 @@ export const destinations: Destination[] = [
       en: "Beyond the sheltered harbour, boat fishing opens onto the Adriatic. Sea conditions and the captain's knowledge determine the technique, depth and location.",
       cg: "U barskom akvatorijumu izlazak van zaklonjene luke otvara mogućnosti za ribolov sa broda. Izbor tehnike, dubine i lokacije diktiraju more i kapetan.",
     },
+    possibleCatch: [
+      { en: "Atlantic bonito", cg: "Palamida", commonLengthCm: 50 },
+      { en: "Common dentex", cg: "Zubatac", commonLengthCm: 50 },
+      { en: "Greater amberjack", cg: "Gof", commonLengthCm: 100 },
+      { en: "Common pandora", cg: "Arbun", commonLengthCm: 25 },
+    ],
     imageLabel: {
       en: "Bar, Montenegro, as seen from the water",
       cg: "Bar, Crna Gora, viđen sa mora",
@@ -397,6 +458,12 @@ export const destinations: Destination[] = [
       en: "Headlands and the waters around Sveti Nikola have varied seabeds. Boat trips may use bottom rigs, trolling or jigging where permitted.",
       cg: "Rtovi i akvatorijum oko ostrva Sveti Nikola nude različite tipove dna. Ribolov iz barke može uključiti kančenicu, panulu ili džigovanje, gdje je dozvoljeno.",
     },
+    possibleCatch: [
+      { en: "Common dentex", cg: "Zubatac", commonLengthCm: 50 },
+      { en: "Gilthead seabream", cg: "Orada", commonLengthCm: 35 },
+      { en: "White seabream", cg: "Šarag", commonLengthCm: 22 },
+      { en: "Common pandora", cg: "Arbun", commonLengthCm: 25 },
+    ],
     imageLabel: {
       en: "Budva coast illustration, awaiting original photography",
       cg: "Ilustracija budvanske obale, do originalne fotografije",
@@ -415,6 +482,12 @@ export const destinations: Destination[] = [
       en: "Long beaches and waters towards the Bojana differ from the rocky north. Methods depend on the seabed and weather; fishing in estuaries or restricted areas is not assumed.",
       cg: "Duga pješčana obala i područje prema Bojani razlikuju se od stjenovitog sjevera. Tehnika se bira prema dnu i vremenu; ne podrazumijeva ribolov u ušću ili zaštićenim zonama.",
     },
+    possibleCatch: [
+      { en: "European seabass", cg: "Brancin", commonLengthCm: 50 },
+      { en: "Gilthead seabream", cg: "Orada", commonLengthCm: 35 },
+      { en: "Flathead grey mullet", cg: "Cipal", commonLengthCm: 50 },
+      { en: "Red mullet", cg: "Barbun", commonLengthCm: 20 },
+    ],
     imageLabel: {
       en: "Ulcinj coast illustration, awaiting original photography",
       cg: "Ilustracija ulcinjske obale, do originalne fotografije",
@@ -433,6 +506,12 @@ export const destinations: Destination[] = [
       en: "Small-boat fishing may focus on coves and nearby rocky stretches. The Katič marine protected area makes checking boundaries and permitted methods essential.",
       cg: "Ribolov iz malog broda može biti vezan za uvale i obližnje stjenovite djelove obale. Blizina zaštićenog područja Katič znači da se granice i dozvoljene tehnike moraju provjeriti.",
     },
+    possibleCatch: [
+      { en: "Common pandora", cg: "Arbun", commonLengthCm: 25 },
+      { en: "Common dentex", cg: "Zubatac", commonLengthCm: 50 },
+      { en: "White seabream", cg: "Šarag", commonLengthCm: 22 },
+      { en: "Gilthead seabream", cg: "Orada", commonLengthCm: 35 },
+    ],
     imageLabel: {
       en: "Petrovac coast illustration, awaiting original photography",
       cg: "Ilustracija Petrovca, do originalne fotografije",
@@ -451,6 +530,12 @@ export const destinations: Destination[] = [
       en: "Sheltered parts of the bay offer an introduction to inshore techniques with a local captain. Navigation lanes, sensitive habitats and restrictions need extra care.",
       cg: "Zaklonjeniji dio Boke pogodan je za upoznavanje priobalnih tehnika uz lokalnog kapetana. Posebnu pažnju zahtijevaju plovni putevi, osjetljiva staništa i zabrane.",
     },
+    possibleCatch: [
+      { en: "European seabass", cg: "Brancin", commonLengthCm: 50 },
+      { en: "Gilthead seabream", cg: "Orada", commonLengthCm: 35 },
+      { en: "Red mullet", cg: "Barbun", commonLengthCm: 20 },
+      { en: "Mediterranean horse mackerel", cg: "Šarun", commonLengthCm: 30 },
+    ],
     imageLabel: {
       en: "Tivat bay illustration, awaiting original photography",
       cg: "Ilustracija tivatskog zaliva, do originalne fotografije",
@@ -469,6 +554,12 @@ export const destinations: Destination[] = [
       en: "Currents, vessel traffic and the steep shoreline affect where and how fishing is allowed. Local restrictions come before any proposed fishing spot.",
       cg: "U unutrašnjem zalivu struje, saobraćaj i reljef obale određuju gdje i kako se smije pecati. Poštovanje lokalnih zabrana važnije je od unaprijed obećanog ribolovnog mjesta.",
     },
+    possibleCatch: [
+      { en: "European seabass", cg: "Brancin", commonLengthCm: 50 },
+      { en: "Gilthead seabream", cg: "Orada", commonLengthCm: 35 },
+      { en: "White seabream", cg: "Šarag", commonLengthCm: 22 },
+      { en: "Bogue", cg: "Bukva", commonLengthCm: 20 },
+    ],
     imageLabel: {
       en: "Kotor bay illustration, awaiting original photography",
       cg: "Ilustracija Kotorskog zaliva, do originalne fotografije",

@@ -102,11 +102,12 @@ type DestinationCardProps = {
   destination: Destination;
   locale: Locale;
   fishingHeading: string;
+  catchHeading: string;
   guideLabel: string;
   pilotLabel: string;
 };
 
-export function DestinationCard({ destination, locale, fishingHeading, guideLabel, pilotLabel }: DestinationCardProps) {
+export function DestinationCard({ destination, locale, fishingHeading, catchHeading, guideLabel, pilotLabel }: DestinationCardProps) {
   const name = localise(destination.name, locale);
   const inBay = destination.slug === "kotor" || destination.slug === "tivat";
   const sandy = destination.slug === "ulcinj";
@@ -150,6 +151,17 @@ export function DestinationCard({ destination, locale, fishingHeading, guideLabe
           <p className="eyebrow text-moss">{fishingHeading}</p>
           <p className="mt-3 text-sm font-semibold leading-6 text-ink">{localise(destination.fishingFocus, locale)}</p>
           <p className="mt-2 text-sm leading-6 text-ink/68">{localise(destination.fishingNote, locale)}</p>
+          <div className="mt-5">
+            <p className="text-xs font-semibold tracking-wide text-ink/70">{catchHeading}</p>
+            <ul className="mt-3 flex flex-wrap gap-2" aria-label={catchHeading}>
+              {destination.possibleCatch.map((fish) => (
+                <li key={fish.en} className="rounded-full border border-ink/15 bg-wash/45 px-3 py-1.5 text-xs font-medium leading-5 text-ink/85">
+                  <span>{localise(fish, locale)}</span>
+                  <span className="ml-2 whitespace-nowrap text-ink/55">≈ {fish.commonLengthCm} cm</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </article>
