@@ -119,6 +119,14 @@ export const homeCopy = {
         { name: "White seabream", method: "Rocky areas · light bottom tackle", detail: "A possible coastal catch where access and fishing are permitted." },
         { name: "Cuttlefish", method: "Cuttlefish jigs · sheltered ground", detail: "Another cool-season possibility in areas with the right bottom and conditions." },
       ],
+      otherHeading: "Other fish from our waters",
+      otherIntro: "Found along our coast at different times of year, depending on habitat and conditions:",
+      otherSpecies: [
+        { name: "Black seabream", local: "Kantor", detail: "A seabream found around rocky bottoms and offshore banks." },
+        { name: "Wrasse", local: "Smokvica", detail: "A local name used for a colourful wrasse; exact species identification matters." },
+        { name: "Mackerel", local: "Skuša", detail: "A schooling fish, with sightings and catches varying through the season." },
+        { name: "Barracuda", local: "Škarm", detail: "A coastal predator, also known as škaram. More typical in warmer months." },
+      ],
       note: "A seasonal guide, not a real-time bite forecast or a promise of a catch. The captain checks weather, regulations and the safest route before any trip.",
     },
     stories: {
@@ -252,8 +260,16 @@ export const homeCopy = {
         { name: "Lignja", method: "Eging · peškafondo · sumrak i noć", detail: "Prepoznatljiva meta kasne jeseni i zime, sa odgovarajućih mjesta na obali ili iz barke." },
         { name: "Brancin", method: "Priobalne varalice · pogodan teren", detail: "Mogući zimski ulov kada more i lokalna ograničenja to dozvoljavaju." },
         { name: "Orada", method: "Ribolov na dnu · odgovarajuća ješka", detail: "Može se naći na odgovarajućem dnu, ali aktivnost zavisi od uslova." },
-        { name: "Šarag", method: "Stjenoviti predjeli · lagani pribor", detail: "Mogući priobalni ulov na mjestima gdje je ribolov dozvoljen." },
+        { name: "Sarag", method: "Stjenoviti predjeli · lagani pribor", detail: "Mogući priobalni ulov na mjestima gdje je ribolov dozvoljen." },
         { name: "Sipa", method: "Skosavice · zaklonjeno dno", detail: "Još jedna mogućnost u hladnijem periodu, na odgovarajućem terenu." },
+      ],
+      otherHeading: "Druge ribe našeg mora",
+      otherIntro: "I ove vrste se sreću na našem primorju, zavisno od doba godine, staništa i uslova:",
+      otherSpecies: [
+        { name: "Kantor", local: "Black seabream", detail: "Ljuskavka koja se sreće uz stjenovito dno i brakove." },
+        { name: "Smokvica", local: "Wrasse", detail: "Lokalni naziv za usnaču; tačna vrsta zavisi od lokalnog imenovanja." },
+        { name: "Skuša", local: "Mackerel", detail: "Riba koja se kreće u jatima; prisustvo i ulov zavise od sezone." },
+        { name: "Škarm", local: "Barracuda", detail: "Priobalni grabljivac, poznat i kao škaram; češći u toplijem dijelu godine." },
       ],
       note: "Sezonski vodič, ne prognoza za određeni dan niti obećanje ulova. Kapetan prije izlaska provjerava vrijeme, propise i bezbjednu rutu.",
     },
@@ -487,7 +503,7 @@ export const destinations: Destination[] = [
     possibleCatch: [
       { en: "Common dentex", cg: "Zubatac", commonLengthCm: 50 },
       { en: "Gilthead seabream", cg: "Orada", commonLengthCm: 35 },
-      { en: "White seabream", cg: "Šarag", commonLengthCm: 22 },
+      { en: "White seabream", cg: "Sarag", commonLengthCm: 22 },
       { en: "Common pandora", cg: "Arbun", commonLengthCm: 25 },
     ],
     imageLabel: {
@@ -535,7 +551,7 @@ export const destinations: Destination[] = [
     possibleCatch: [
       { en: "Common pandora", cg: "Arbun", commonLengthCm: 25 },
       { en: "Common dentex", cg: "Zubatac", commonLengthCm: 50 },
-      { en: "White seabream", cg: "Šarag", commonLengthCm: 22 },
+      { en: "White seabream", cg: "Sarag", commonLengthCm: 22 },
       { en: "Gilthead seabream", cg: "Orada", commonLengthCm: 35 },
     ],
     imageLabel: {
@@ -583,7 +599,7 @@ export const destinations: Destination[] = [
     possibleCatch: [
       { en: "European seabass", cg: "Brancin", commonLengthCm: 50 },
       { en: "Gilthead seabream", cg: "Orada", commonLengthCm: 35 },
-      { en: "White seabream", cg: "Šarag", commonLengthCm: 22 },
+      { en: "White seabream", cg: "Sarag", commonLengthCm: 22 },
       { en: "Bogue", cg: "Bukva", commonLengthCm: 20 },
     ],
     imageLabel: {

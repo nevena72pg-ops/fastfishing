@@ -229,6 +229,21 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               </div>
             ))}
           </div>
+          <section aria-labelledby="additional-coastal-species" className="mt-14 border-t border-ink/15 pt-8">
+            <h3 className="font-sans text-2xl font-bold tracking-tight text-ink" id="additional-coastal-species">
+              {copy.seasonalFishing.otherHeading}
+            </h3>
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-ink/65">{copy.seasonalFishing.otherIntro}</p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {copy.seasonalFishing.otherSpecies.map((fish) => (
+                <article className="border-t-2 border-moss/40 bg-wash/45 px-5 pb-5 pt-4" key={fish.name}>
+                  <h4 className="font-sans text-lg font-bold text-ink">{fish.name}</h4>
+                  <p className="mt-1 text-xs font-medium text-rust">{fish.local}</p>
+                  <p className="mt-3 text-sm leading-6 text-ink/70">{fish.detail}</p>
+                </article>
+              ))}
+            </div>
+          </section>
           <section aria-labelledby="responsible-catch-heading" className="mt-14 border-y border-ink/15 bg-wash/55 px-6 py-10 sm:px-10">
             <p className="eyebrow text-rust">{copy.destinations.ethicEyebrow}</p>
             <h3 className="mt-3 max-w-2xl font-sans text-[clamp(1.8rem,4vw,3.1rem)] font-bold leading-tight tracking-tight" id="responsible-catch-heading">
