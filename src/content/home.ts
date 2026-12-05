@@ -463,7 +463,7 @@ export const destinations: Destination[] = [
       en: "A working port and a coastline facing the open Adriatic. Early departures, the marina and the rhythm of fishing remain part of everyday life.",
       cg: "Radna luka i obala okrenuta otvorenom Jadranu. Rana isplovljavanja, marina i ribarski ritam dio su svakodnevice.",
     },
-    fishingFocus: { en: "Open sea · trolling · bottom fishing", cg: "Otvoreno more · panula · kančenica" },
+    fishingFocus: { en: "Open sea · trolling · bottom fishing", cg: "Otvoreno more · panula · kačanica" },
     fishingNote: {
       en: "Beyond the sheltered harbour, boat fishing opens onto the Adriatic. Sea conditions and the captain's knowledge determine the technique, depth and location.",
       cg: "U barskom akvatorijumu izlazak van zaklonjene luke otvara mogućnosti za ribolov sa broda. Izbor tehnike, dubine i lokacije diktiraju more i kapetan.",
@@ -475,17 +475,18 @@ export const destinations: Destination[] = [
       { en: "Common pandora", cg: "Arbun", commonLengthCm: 25 },
     ],
     imageLabel: {
-      en: "Bar, Montenegro, as seen from the water",
-      cg: "Bar, Crna Gora, viđen sa mora",
+      en: "Panorama of Bar city and its Adriatic coastline",
+      cg: "Panorama grada Bara i jadranske obale",
     },
     image: {
-      src: "/images/home/destination-bar-panorama.jpg",
+      src: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Bar_-_panorama.jpg/960px-Bar_-_panorama.jpg",
       alt: {
-        en: "The Bar coastline seen from the water.",
-        cg: "Barska obala viđena sa mora.",
+        en: "Actual panoramic view of Bar, Montenegro, its waterfront and surrounding hills.",
+        cg: "Stvarna panorama grada Bara, njegove obale i okolnih brda.",
       },
-      objectPosition: "50% 50%",
+      objectPosition: "50% 48%",
     },
+    imageCredit: { author: "Raymond Zoller", sourceUrl: "https://commons.wikimedia.org/wiki/File:Bar_-_panorama.jpg", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/" },
     tone: "harbour",
   },
   {
