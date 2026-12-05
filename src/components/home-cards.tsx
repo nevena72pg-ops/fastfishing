@@ -145,6 +145,29 @@ export function DestinationCard({ destination, locale, fishingHeading, catchHead
           <span className="absolute bottom-4 left-5 font-sans text-[clamp(1.65rem,3vw,2.65rem)] font-bold tracking-tight text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]">{name}</span>
         </div>
       )}
+      {destination.imageCredit ? (
+        <p className="mt-2 text-[0.7rem] leading-5 text-ink/55">
+          {locale === "cg" ? "Fotografija" : "Photo"}:{" "}
+          <a
+            className="focus-ring underline decoration-ink/20 underline-offset-2 hover:text-rust"
+            href={destination.imageCredit.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {destination.imageCredit.author}
+          </a>{" "}
+          ·{" "}
+          <a
+            className="focus-ring underline decoration-ink/20 underline-offset-2 hover:text-rust"
+            href={destination.imageCredit.licenseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {destination.imageCredit.license}
+          </a>
+          {" · "}{locale === "cg" ? "kadriran prikaz" : "cropped display"}
+        </p>
+      ) : null}
       <div className="flex grow flex-col pt-5">
         <p className="eyebrow text-rust">{destination.pilot ? pilotLabel : guideLabel}</p>
         <h3 className="mt-2 font-sans text-[2rem] font-bold tracking-tight text-ink">{name}</h3>
