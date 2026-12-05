@@ -156,7 +156,8 @@ export function DestinationCard({ destination, locale, fishingHeading, catchHead
             <ul className="mt-3 flex flex-wrap gap-2" aria-label={catchHeading}>
               {destination.possibleCatch.map((fish) => (
                 <li key={fish.en} className="rounded-full border border-ink/15 bg-wash/45 px-3 py-1.5 text-xs font-medium leading-5 text-ink/85">
-                  {localise(fish, locale)}
+                  <span>{localise(fish, locale)}</span>
+                  <span className="ml-2 whitespace-nowrap text-ink/55">≈ {fish.commonLengthCm} cm</span>
                 </li>
               ))}
             </ul>
