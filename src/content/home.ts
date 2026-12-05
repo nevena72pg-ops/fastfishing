@@ -38,6 +38,7 @@ export type Destination = {
   imageLabel: LocalisedText;
   image?: PhotoAsset;
   imageCredit?: { author: string; sourceUrl: string; license: string; licenseUrl: string };
+  fwlOwned?: boolean;
   tone: PhotoTone;
 };
 
@@ -531,9 +532,16 @@ export const destinations: Destination[] = [
       { en: "Flathead grey mullet", cg: "Cipal", commonLengthCm: 50 },
       { en: "Red mullet", cg: "Barbun", commonLengthCm: 20 },
     ],
-    imageLabel: { en: "Licensed photo of Ulcinj Old Town", cg: "Licencirana fotografija: Stari grad Ulcinj" },
-    image: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Ulcinj_stare_miasto.JPG/960px-Ulcinj_stare_miasto.JPG", alt: { en: "Ulcinj Old Town", cg: "Stari grad Ulcinj" }, objectPosition: "50% 50%" },
-    imageCredit: { author: "Klimasp", sourceUrl: "https://commons.wikimedia.org/wiki/File:Ulcinj_stare_miasto.JPG", license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
+    imageLabel: { en: "Ada Bojana at sunrise, photographed from a fishing boat", cg: "Svitanje na Adi Bojani, snimljeno iz ribarske barke" },
+    image: {
+      src: "/images/home/destination-ulcinj-ada-bojana.webp",
+      alt: {
+        en: "An authentic early morning on the sea off Ada Bojana, with a fishing rod and landing net aboard.",
+        cg: "Autentično svitanje na moru kod Ade Bojane, sa ribarskim štapom i meredovom na barci.",
+      },
+      objectPosition: "50% 55%",
+    },
+    fwlOwned: true,
     tone: "sand",
   },
   {
