@@ -28,6 +28,7 @@ export type Story = {
 
 export type Destination = {
   slug: string;
+  pilot?: boolean;
   name: LocalisedText;
   actionName?: LocalisedText;
   description: LocalisedText;
@@ -111,9 +112,12 @@ export const homeCopy = {
       action: "Read the Story",
     },
     destinations: {
-      eyebrow: "Two places, their own rhythms",
-      heading: "Bar and Budva",
-      body: "Destinations are more than departure points. They hold working mornings, local food, remembered weather and people who have learnt these waters over time.",
+      eyebrow: "Six places · one Adriatic coast",
+      heading: "Explore the coast",
+      body: "From the open sea near Bar and Ulcinj to the sheltered waters of the Bay of Kotor, each place has its own way of living with the sea.",
+      note: "Our first captain introductions focus on Bar and Budva. Other places are here to explore as we develop local connections.",
+      pilotLabel: "Pilot area",
+      guideLabel: "Coastal guide",
       action: "Explore",
     },
     sea: {
@@ -201,9 +205,12 @@ export const homeCopy = {
       action: "Pročitaj priču",
     },
     destinations: {
-      eyebrow: "Dva mjesta, svaki sa svojim ritmom",
-      heading: "Bar i Budva",
-      body: "Destinacije su više od mjesta polaska. U njima su radna jutra, lokalna hrana, zapamćeno vrijeme i ljudi koji su ovo more učili godinama.",
+      eyebrow: "Šest mjesta · jedna jadranska obala",
+      heading: "Istraži našu obalu",
+      body: "Od otvorenog mora kod Bara i Ulcinja do mirnijih zaliva Boke, svako mjesto ima svoj način života uz more.",
+      note: "Prva povezivanja sa kapetanima razvijamo u Baru i Budvi. Ostala mjesta predstavljamo dok gradimo lokalne kontakte.",
+      pilotLabel: "Pilot područje",
+      guideLabel: "Vodič kroz obalu",
       action: "Istraži",
     },
     sea: {
@@ -344,14 +351,15 @@ export const stories: Story[] = [
 export const destinations: Destination[] = [
   {
     slug: "bar",
+    pilot: true,
     name: { en: "Bar", cg: "Bar" },
     description: {
-      en: "A working port, old fishing habits and mornings that begin while the town is still quiet. Bar faces open water and keeps its stories close to the marina.",
-      cg: "Radna luka, stare ribarske navike i jutra koja počinju dok je grad još tih. Bar gleda prema otvorenom moru i drži svoje priče blizu marine.",
+      en: "A working port and a coastline facing the open Adriatic. Early departures, the marina and the rhythm of fishing remain part of everyday life.",
+      cg: "Radna luka i obala okrenuta otvorenom Jadranu. Rana isplovljavanja, marina i ribarski ritam dio su svakodnevice.",
     },
     imageLabel: {
-      en: "Destination placeholder — Bar harbour in early morning light",
-      cg: "Mjesto za destinaciju — barska luka u ranom jutarnjem svjetlu",
+      en: "Bar, Montenegro, as seen from the water",
+      cg: "Bar, Crna Gora, viđen sa mora",
     },
     image: {
       src: "/images/home/destination-bar-panorama.jpg",
@@ -365,17 +373,69 @@ export const destinations: Destination[] = [
   },
   {
     slug: "budva",
+    pilot: true,
     name: { en: "Budva", cg: "Budva" },
-    actionName: { en: "Budva", cg: "Budvu" },
     description: {
-      en: "Small boats leave beside a waterfront that changes character before the streets fill. Here, local knowledge lives between the old coast and busy summer water.",
-      cg: "Mali brodovi isplovljavaju pored obale koja promijeni lice prije nego što se ulice napune. Ovdje lokalno znanje živi između stare obale i užurbanog ljetnjeg mora.",
+      en: "Beyond the old town and summer crowds, the waterfront has quieter hours, small boats and a coast best understood from the water.",
+      cg: "Iza Starog grada i ljetnje gužve ostaju mirniji sati, mali brodovi i obala koju je vrijedno upoznati sa mora.",
     },
     imageLabel: {
-      en: "Destination placeholder — Budva shoreline from a small boat",
-      cg: "Mjesto za destinaciju — budvanska obala viđena sa malog broda",
+      en: "Budva coast illustration, awaiting original photography",
+      cg: "Ilustracija budvanske obale, do originalne fotografije",
     },
     tone: "dusk",
+  },
+  {
+    slug: "ulcinj",
+    name: { en: "Ulcinj", cg: "Ulcinj" },
+    description: {
+      en: "A southern coastline of long sandy stretches, rocky edges and open horizons. The character of the sea changes towards the mouth of the Bojana.",
+      cg: "Južna obala dugih pješčanih plaža, stjenovitih djelova i širokog horizonta. More mijenja karakter prema ušću Bojane.",
+    },
+    imageLabel: {
+      en: "Ulcinj coast illustration, awaiting original photography",
+      cg: "Ilustracija ulcinjske obale, do originalne fotografije",
+    },
+    tone: "sand",
+  },
+  {
+    slug: "petrovac",
+    name: { en: "Petrovac", cg: "Petrovac" },
+    description: {
+      en: "A smaller bay framed by a waterfront promenade and two islets offshore. A place to slow down and notice how the coast meets the open sea.",
+      cg: "Manji zaliv uz šetalište i dva ostrvca pred obalom. Mjesto u kojem se lako primijeti susret zaliva i otvorenog mora.",
+    },
+    imageLabel: {
+      en: "Petrovac coast illustration, awaiting original photography",
+      cg: "Ilustracija Petrovca, do originalne fotografije",
+    },
+    tone: "olive",
+  },
+  {
+    slug: "tivat",
+    name: { en: "Tivat", cg: "Tivat" },
+    description: {
+      en: "Inside the Bay of Kotor, Tivat brings together local shores, working boats and modern marinas against a mountain backdrop.",
+      cg: "U Bokokotorskom zalivu Tivat povezuje lokalnu obalu, radne barke i savremene marine, sa planinama u pozadini.",
+    },
+    imageLabel: {
+      en: "Tivat bay illustration, awaiting original photography",
+      cg: "Ilustracija tivatskog zaliva, do originalne fotografije",
+    },
+    tone: "sea",
+  },
+  {
+    slug: "kotor",
+    name: { en: "Kotor", cg: "Kotor" },
+    description: {
+      en: "Stone quays, steep mountains and enclosed waters give this part of the bay a pace unlike the open Adriatic.",
+      cg: "Kamene ponte, strme planine i zatvorene vode daju ovom dijelu Boke ritam drugačiji od otvorenog Jadrana.",
+    },
+    imageLabel: {
+      en: "Kotor bay illustration, awaiting original photography",
+      cg: "Ilustracija Kotorskog zaliva, do originalne fotografije",
+    },
+    tone: "stone",
   },
 ];
 
