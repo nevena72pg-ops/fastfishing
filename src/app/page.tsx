@@ -185,12 +185,14 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             <p className="max-w-xl text-lg leading-8 text-ink/70">{copy.destinations.body}</p>
           </div>
           <p className="mt-7 max-w-3xl text-sm leading-7 text-ink/60">{copy.destinations.note}</p>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-ink/60">{copy.destinations.catchNote}</p>
           <div className="mt-12 grid gap-x-7 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
             {destinations.map((destination) => (
               <div id={destination.slug} className="scroll-mt-28" key={destination.slug}>
                 <DestinationCard
                   destination={destination}
                   fishingHeading={copy.destinations.fishingHeading}
+                  catchHeading={copy.destinations.catchHeading}
                   guideLabel={copy.destinations.guideLabel}
                   locale={locale}
                   pilotLabel={copy.destinations.pilotLabel}
