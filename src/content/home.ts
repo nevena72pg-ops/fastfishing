@@ -34,6 +34,7 @@ export type Destination = {
   description: LocalisedText;
   fishingFocus: LocalisedText;
   fishingNote: LocalisedText;
+  possibleCatch: LocalisedText[];
   imageLabel: LocalisedText;
   image?: PhotoAsset;
   tone: PhotoTone;
@@ -121,6 +122,8 @@ export const homeCopy = {
       pilotLabel: "Pilot area",
       guideLabel: "Coastal guide",
       fishingHeading: "Fishing here",
+      catchHeading: "Fish you may catch",
+      catchNote: "Examples of species in the surrounding waters, not guaranteed catches. What is available depends on season, habitat, conditions and local rules.",
       regulationNote: "Fishing methods depend on conditions, permits and local restrictions, including marine protected areas. Check current rules before setting out.",
       regulationAction: "Sea fishing permits and rules",
       action: "Explore",
@@ -217,6 +220,8 @@ export const homeCopy = {
       pilotLabel: "Pilot područje",
       guideLabel: "Vodič kroz obalu",
       fishingHeading: "Ribolov ovdje",
+      catchHeading: "Ribe koje možeš upecati",
+      catchNote: "Primjeri vrsta iz okolnog akvatorijuma, ne garancija ulova. Sve zavisi od sezone, staništa, uslova na moru i važećih pravila.",
       regulationNote: "Tehnike zavise od uslova na moru, dozvola i lokalnih ograničenja, uključujući zaštićena morska područja. Provjeri važeća pravila prije isplovljavanja.",
       regulationAction: "Dozvole i pravila za ribolov na moru",
       action: "Istraži",
@@ -370,6 +375,12 @@ export const destinations: Destination[] = [
       en: "Beyond the sheltered harbour, boat fishing opens onto the Adriatic. Sea conditions and the captain's knowledge determine the technique, depth and location.",
       cg: "U barskom akvatorijumu izlazak van zaklonjene luke otvara mogućnosti za ribolov sa broda. Izbor tehnike, dubine i lokacije diktiraju more i kapetan.",
     },
+    possibleCatch: [
+      { en: "Atlantic bonito", cg: "Palamida" },
+      { en: "Common dentex", cg: "Zubatac" },
+      { en: "Greater amberjack", cg: "Gof" },
+      { en: "Common pandora", cg: "Arbun" },
+    ],
     imageLabel: {
       en: "Bar, Montenegro, as seen from the water",
       cg: "Bar, Crna Gora, viđen sa mora",
@@ -397,6 +408,12 @@ export const destinations: Destination[] = [
       en: "Headlands and the waters around Sveti Nikola have varied seabeds. Boat trips may use bottom rigs, trolling or jigging where permitted.",
       cg: "Rtovi i akvatorijum oko ostrva Sveti Nikola nude različite tipove dna. Ribolov iz barke može uključiti kančenicu, panulu ili džigovanje, gdje je dozvoljeno.",
     },
+    possibleCatch: [
+      { en: "Common dentex", cg: "Zubatac" },
+      { en: "Gilthead seabream", cg: "Orada" },
+      { en: "White seabream", cg: "Šarag" },
+      { en: "Common pandora", cg: "Arbun" },
+    ],
     imageLabel: {
       en: "Budva coast illustration, awaiting original photography",
       cg: "Ilustracija budvanske obale, do originalne fotografije",
@@ -415,6 +432,12 @@ export const destinations: Destination[] = [
       en: "Long beaches and waters towards the Bojana differ from the rocky north. Methods depend on the seabed and weather; fishing in estuaries or restricted areas is not assumed.",
       cg: "Duga pješčana obala i područje prema Bojani razlikuju se od stjenovitog sjevera. Tehnika se bira prema dnu i vremenu; ne podrazumijeva ribolov u ušću ili zaštićenim zonama.",
     },
+    possibleCatch: [
+      { en: "European seabass", cg: "Brancin" },
+      { en: "Gilthead seabream", cg: "Orada" },
+      { en: "Grey mullet", cg: "Cipal" },
+      { en: "Red mullet", cg: "Barbun" },
+    ],
     imageLabel: {
       en: "Ulcinj coast illustration, awaiting original photography",
       cg: "Ilustracija ulcinjske obale, do originalne fotografije",
@@ -433,6 +456,12 @@ export const destinations: Destination[] = [
       en: "Small-boat fishing may focus on coves and nearby rocky stretches. The Katič marine protected area makes checking boundaries and permitted methods essential.",
       cg: "Ribolov iz malog broda može biti vezan za uvale i obližnje stjenovite djelove obale. Blizina zaštićenog područja Katič znači da se granice i dozvoljene tehnike moraju provjeriti.",
     },
+    possibleCatch: [
+      { en: "Common pandora", cg: "Arbun" },
+      { en: "Common dentex", cg: "Zubatac" },
+      { en: "White seabream", cg: "Šarag" },
+      { en: "Gilthead seabream", cg: "Orada" },
+    ],
     imageLabel: {
       en: "Petrovac coast illustration, awaiting original photography",
       cg: "Ilustracija Petrovca, do originalne fotografije",
@@ -451,6 +480,12 @@ export const destinations: Destination[] = [
       en: "Sheltered parts of the bay offer an introduction to inshore techniques with a local captain. Navigation lanes, sensitive habitats and restrictions need extra care.",
       cg: "Zaklonjeniji dio Boke pogodan je za upoznavanje priobalnih tehnika uz lokalnog kapetana. Posebnu pažnju zahtijevaju plovni putevi, osjetljiva staništa i zabrane.",
     },
+    possibleCatch: [
+      { en: "European seabass", cg: "Brancin" },
+      { en: "Gilthead seabream", cg: "Orada" },
+      { en: "Red mullet", cg: "Barbun" },
+      { en: "Mediterranean horse mackerel", cg: "Šarun" },
+    ],
     imageLabel: {
       en: "Tivat bay illustration, awaiting original photography",
       cg: "Ilustracija tivatskog zaliva, do originalne fotografije",
@@ -469,6 +504,12 @@ export const destinations: Destination[] = [
       en: "Currents, vessel traffic and the steep shoreline affect where and how fishing is allowed. Local restrictions come before any proposed fishing spot.",
       cg: "U unutrašnjem zalivu struje, saobraćaj i reljef obale određuju gdje i kako se smije pecati. Poštovanje lokalnih zabrana važnije je od unaprijed obećanog ribolovnog mjesta.",
     },
+    possibleCatch: [
+      { en: "European seabass", cg: "Brancin" },
+      { en: "Gilthead seabream", cg: "Orada" },
+      { en: "White seabream", cg: "Šarag" },
+      { en: "Bogue", cg: "Bukva" },
+    ],
     imageLabel: {
       en: "Kotor bay illustration, awaiting original photography",
       cg: "Ilustracija Kotorskog zaliva, do originalne fotografije",
