@@ -476,18 +476,18 @@ export const destinations: Destination[] = [
       { en: "Common pandora", cg: "Arbun", commonLengthCm: 25 },
     ],
     imageLabel: {
-      en: "Panorama of Bar city and its Adriatic coastline",
-      cg: "Panorama grada Bara i jadranske obale",
+      en: "Bar's coastal silos, photographed from the sea by FishWithLocals",
+      cg: "Barski silosi, fotografisani sa mora — FishWithLocals",
     },
     image: {
-      src: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Bar_-_panorama.jpg/960px-Bar_-_panorama.jpg",
+      src: "https://static.metricool.com/planner/202612/8595706-file-8209849862384829499.jpeg",
       alt: {
-        en: "Actual panoramic view of Bar, Montenegro, its waterfront and surrounding hills.",
-        cg: "Stvarna panorama grada Bara, njegove obale i okolnih brda.",
+        en: "Authentic FishWithLocals photograph of Bar's coastal silos and surrounding shore seen from the sea.",
+        cg: "Autentična FishWithLocals fotografija barskih silosa i obale, snimljena sa mora.",
       },
-      objectPosition: "50% 48%",
+      objectPosition: "50% 58%",
     },
-    imageCredit: { author: "Raymond Zoller", sourceUrl: "https://commons.wikimedia.org/wiki/File:Bar_-_panorama.jpg", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/" },
+    fwlOwned: true,
     tone: "harbour",
   },
   {
