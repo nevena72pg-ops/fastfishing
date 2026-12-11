@@ -48,6 +48,7 @@ export function SiteFooter({ locale }: SiteFooterProps) {
         <nav aria-label={copy.navLabel}>
           <ul className="grid gap-3 text-sm text-canvas/78 sm:grid-cols-2 sm:gap-x-8 md:text-right">
             <li><Link className="footer-link focus-ring" href={locale === "cg" ? "/partnerships?lang=cg" : "/partnerships"}>{locale === "cg" ? "Partnerstva" : "Partnerships"}</Link></li>
+            <li><Link className="footer-link focus-ring" href={locale === "cg" ? "/plan?lang=cg" : "/plan"}>{locale === "cg" ? "Planiraj dan" : "Plan your day"}</Link></li>
             {publicLinks.map(([label, href]) => (
               <li key={href}><Link className="footer-link focus-ring" href={href}>{label}</Link></li>
             ))}
