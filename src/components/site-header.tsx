@@ -40,6 +40,10 @@ export function SiteHeader({ languageBasePath = "/", languageParams = {}, locale
   };
 
   const languageHref = (language: Locale) => {
+    // The local Founding Partners page defaults to Montenegrin.
+    if (languageBasePath === "/partneri") {
+      return language === "en" ? "/partneri?lang=en" : "/partneri";
+    }
     const params = new URLSearchParams(languageParams);
 
     if (language === "cg") {
