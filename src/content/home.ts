@@ -9,6 +9,7 @@ export type PhotoAsset = {
 };
 
 export type Captain = {
+  slug?: string;
   name: LocalisedText;
   location?: LocalisedText;
   languages?: LocalisedText;
@@ -343,6 +344,7 @@ export const homeCopy = {
 
 export const captains: Captain[] = [
   {
+    slug: "feta",
     name: { en: "Feta", cg: "Feta" },
     introduction: {
       en: "He begins with strong coffee, explains every knot without hurrying, and never pretends a quiet sea owes anyone a fish.",
@@ -363,6 +365,7 @@ export const captains: Captain[] = [
     tone: "harbour",
   },
   {
+    slug: "backo",
     name: { en: "Baćko — Petar Radulović", cg: "Baćko — Petar Radulović" },
     introduction: {
       en: "His FishWithLocals profile starts with what can be checked: the person, the boat, the fishing and the way he speaks about a day at sea.",

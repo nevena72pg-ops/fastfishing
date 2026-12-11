@@ -54,7 +54,7 @@ export function CaptainCard({ captain, locale, verifiedLabel }: CaptainCardProps
         <div className="flex items-start justify-between gap-4">
           <div>
             {captain.location ? <p className="eyebrow">{localise(captain.location, locale)}</p> : null}
-            <h3 className="mt-2 font-serif text-3xl tracking-tight text-ink">{name}</h3>
+            <h3 className="mt-2 font-serif text-3xl tracking-tight text-ink">{captain.slug ? <Link className="focus-ring hover:underline" href={"/captains/" + captain.slug + (locale === "cg" ? "?lang=cg" : "")}>{name}</Link> : name}</h3>
           </div>
           <span className="mt-1 inline-flex items-center gap-1.5 whitespace-nowrap text-[0.68rem] uppercase tracking-[0.12em] text-ink/60">
             <VerifiedIcon className="size-4" /> {verifiedLabel}
@@ -65,6 +65,7 @@ export function CaptainCard({ captain, locale, verifiedLabel }: CaptainCardProps
         <Link className="text-link focus-ring mt-6 inline-flex items-center gap-2" href={inquiryHref}>
           {inquiryLabel} <ArrowIcon className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
+        {captain.slug && <Link className="text-link focus-ring mt-3 block" href={"/captains/" + captain.slug + (locale === "cg" ? "?lang=cg" : "")}>{locale === "cg" ? "Pogledaj profil kapetana" : "View captain profile"} →</Link>}
         <CaptainDecemberCalendar captain={name} locale={locale} />
       </div>
     </article>
