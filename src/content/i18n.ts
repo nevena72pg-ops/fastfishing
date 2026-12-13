@@ -28,3 +28,12 @@ export function resolveLocale(value: string | string[] | undefined): Locale {
 export function localise(text: LocalisedText, locale: Locale) {
   return text[locale];
 }
+
+/** The flyer landing pages intentionally default to Montenegrin; the rest of the site defaults to English. */
+export function resolveDocumentLocale(pathname: string, lang: string | null): Locale {
+  const path = pathname.replace(/\/+$/, "") || "/";
+  if (path === "/partneri" || path === "/za-kapetane") {
+    return lang === "en" ? "en" : "cg";
+  }
+  return resolveLocale(lang ?? undefined);
+}

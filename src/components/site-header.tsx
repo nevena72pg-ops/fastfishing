@@ -52,14 +52,15 @@ export function SiteHeader({ languageBasePath = "/", languageParams = {}, locale
   };
 
   const closeMobileMenu = (event: MouseEvent<HTMLAnchorElement>) => {
-    event.currentTarget.closest("details")?.removeAttribute("open");
+    const menu = event.currentTarget.closest("details");
+    if (menu) menu.open = false;
   };
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink/10 bg-canvas/95 backdrop-blur-md">
       <div className="page-shell flex min-h-[4.5rem] items-center justify-between gap-3 py-3 xl:gap-4">
         <Link
-          className="focus-ring flex shrink-0 items-center gap-1.5 sm:gap-2"
+          className="focus-ring flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2"
           href={copy.logoHref}
           aria-label="FishWithLocals — home"
         >
@@ -73,7 +74,7 @@ export function SiteHeader({ languageBasePath = "/", languageParams = {}, locale
             priority
             className="h-[46px] w-[46px] shrink-0 object-contain sm:h-[54px] sm:w-[54px]"
           />
-          <span className="whitespace-nowrap font-sans text-[1.05rem] font-bold tracking-tight sm:text-[1.3rem]">
+          <span className="whitespace-nowrap font-sans text-[clamp(0.9rem,4.5vw,1.05rem)] font-bold tracking-tight sm:text-[1.3rem]">
             <span className="text-ink">Fish</span><span className="text-[#007681]">With</span><span className="text-rust">Locals</span>
           </span>
         </Link>

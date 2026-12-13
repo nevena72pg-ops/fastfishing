@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { locales, resolveDocumentLocale } from "@/content/i18n";
 
 function unauthorized(message = "Authentication required") {
   return new NextResponse(message, {
@@ -10,6 +11,17 @@ function unauthorized(message = "Authentication required") {
 }
 
 export function proxy(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/") ||
+    pathname === "/api/admin" || pathname.startsWith("/api/admin/");
+
+  if (!isAdmin) {
+    const locale = resolveDocumentLocale(pathname, request.nextUrl.searchParams.get("lang"));
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-fwl-document-lang", locales[locale].htmlLang);
+    return NextResponse.next({ request: { headers: requestHeaders } });
+  }
+
   const adminUser = process.env.FWL_ADMIN_USER;
   const adminPassword = process.env.FWL_ADMIN_PASSWORD;
 
@@ -39,5 +51,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/admin/:path*"],
+  matcher: ["/admin/:path*", "/api/admin/:path*", "/((?!api|_next|.*\\..*).*)"],
 };
