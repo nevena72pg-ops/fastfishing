@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { collaborationCopy } from "@/content/collaboration";
 import { homeCopy } from "@/content/home";
 import type { Locale } from "@/content/i18n";
 
@@ -47,10 +48,10 @@ export function SiteFooter({ locale }: SiteFooterProps) {
         </div>
         <nav aria-label={copy.navLabel}>
           <ul className="grid gap-3 text-sm text-canvas/78 sm:grid-cols-2 sm:gap-x-8 md:text-right">
-            <li><Link className="footer-link focus-ring" href={locale === "cg" ? "/partnerships?lang=cg" : "/partnerships"}>{locale === "cg" ? "Partnerstva" : "Partnerships"}</Link></li>
+            {collaborationCopy[locale].items.map((item) => (
+              <li key={item.href}><Link className="footer-link focus-ring" href={item.href}>{item.title}</Link></li>
+            ))}
             <li><Link className="footer-link focus-ring" href={locale === "cg" ? "/plan?lang=cg" : "/plan"}>{locale === "cg" ? "Planiraj dan" : "Plan your day"}</Link></li>
-            <li><Link className="footer-link focus-ring" href={locale === "cg" ? "/partneri" : "/partneri?lang=en"}>{locale === "cg" ? "Za poslovne partnere" : "For local businesses"}</Link></li>
-            <li><Link className="footer-link focus-ring" href={locale === "cg" ? "/za-kapetane" : "/za-kapetane?lang=en"}>{locale === "cg" ? "Za kapetane" : "For captains"}</Link></li>
             {publicLinks.map(([label, href]) => (
               <li key={href}><Link className="footer-link focus-ring" href={href}>{label}</Link></li>
             ))}

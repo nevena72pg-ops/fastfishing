@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { MouseEvent } from "react";
+import { collaborationCopy, collaborationHref } from "@/content/collaboration";
 import { homeCopy } from "@/content/home";
 import { locales, type Locale } from "@/content/i18n";
 
@@ -22,7 +23,6 @@ export function SiteHeader({ languageBasePath = "/", languageParams = {}, locale
         ["Planiraj dan", "/plan"],
         ["More", "#sea"],
         ["Dnevnik mora", "#citizen-science"],
-        ["Partnerstva", "/partnerships"],
       ]
     : [
         ["Captains", "#captains"],
@@ -31,7 +31,6 @@ export function SiteHeader({ languageBasePath = "/", languageParams = {}, locale
         ["Plan your day", "/plan"],
         ["The Sea", "#sea"],
         ["Sea Log", "#citizen-science"],
-        ["Partnerships", "/partnerships"],
       ];
 
   const sectionHref = (href: string) => {
@@ -58,7 +57,7 @@ export function SiteHeader({ languageBasePath = "/", languageParams = {}, locale
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink/10 bg-canvas/95 backdrop-blur-md">
-      <div className="page-shell flex min-h-[4.5rem] items-center justify-between gap-4 py-3">
+      <div className="page-shell flex min-h-[4.5rem] items-center justify-between gap-3 py-3 xl:gap-4">
         <Link
           className="focus-ring flex shrink-0 items-center gap-1.5 sm:gap-2"
           href={copy.logoHref}
@@ -79,8 +78,8 @@ export function SiteHeader({ languageBasePath = "/", languageParams = {}, locale
           </span>
         </Link>
 
-        <nav aria-label={copy.navLabel} className="hidden lg:block">
-          <ul className="flex items-center gap-6 text-sm text-ink/78">
+        <nav aria-label={copy.navLabel} className="hidden min-w-0 lg:block">
+          <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 xl:gap-x-5 2xl:gap-x-6 text-sm text-ink/78">
             {navItems.map(([label, href]) => (
               <li key={href}>
                 <Link className="nav-link focus-ring whitespace-nowrap" href={sectionHref(href)}>{label}</Link>
@@ -89,7 +88,11 @@ export function SiteHeader({ languageBasePath = "/", languageParams = {}, locale
           </ul>
         </nav>
 
-        <div className="language-switcher hidden lg:flex" aria-label={copy.languageSwitcherLabel}>
+        <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-3">
+          <Link className="focus-ring inline-flex min-h-10 items-center whitespace-nowrap rounded border border-ink/40 px-3 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-wash" href={collaborationHref(locale)}>
+            {collaborationCopy[locale].nav}
+          </Link>
+          <div className="language-switcher flex" aria-label={copy.languageSwitcherLabel}>
           {(Object.keys(locales) as Locale[]).map((language) => (
             <Link
               aria-current={language === locale ? "page" : undefined}
@@ -111,6 +114,7 @@ export function SiteHeader({ languageBasePath = "/", languageParams = {}, locale
               <span>{locales[language].label}</span>
             </Link>
           ))}
+          </div>
         </div>
 
         <details className="mobile-nav group relative lg:hidden">
@@ -140,6 +144,12 @@ export function SiteHeader({ languageBasePath = "/", languageParams = {}, locale
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link className="focus-ring my-3 flex min-h-12 items-center justify-between rounded border border-ink/40 px-3 py-3 text-base font-semibold text-ink" href={collaborationHref(locale)} onClick={closeMobileMenu}>
+                  <span>{collaborationCopy[locale].nav}</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </li>
             </ul>
 
             <div className="mt-5">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowIcon } from "@/components/icons";
 import { CaptainCard, DestinationCard, StoryCard } from "@/components/home-cards";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
+import { CollaborationSection } from "@/components/collaboration-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { captains, destinations, getHomeCopy, seaPractices, stories } from "@/content/home";
@@ -346,6 +347,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             ))}
           </div>
         </section>
+        <CollaborationSection locale={locale} />
       </main>
 
       <SiteFooter locale={locale} />
