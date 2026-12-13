@@ -5,17 +5,24 @@ import { useState } from "react";
 import type { Locale } from "@/content/i18n";
 
 type City = { id: string; name: string; description: string; pilot: boolean };
-type Activity = "sea" | "food" | "walk" | "stay";
+type Activity = "sea" | "food" | "walk" | "stay" | "wine" | "family" | "shore";
 type Stop = { cityId: string; activity: Activity };
 const centers: Record<string, [number, number]> = {
   bar: [42.098, 19.094], budva: [42.288, 18.840], ulcinj: [41.929, 19.224],
   petrovac: [42.208, 18.942], kotor: [42.425, 18.771], tivat: [42.431, 18.697],
 };
-const activities: Activity[] = ["sea", "food", "walk", "stay"];
+const activities: Activity[] = ["sea", "food", "walk", "stay", "wine", "family", "shore"];
 const labels = {
-  en: { sea: "A day at sea", food: "Local food and wine", walk: "Explore the town", stay: "Find accommodation" },
-  cg: { sea: "Dan na moru", food: "Lokalna hrana i vino", walk: "Upoznaj grad", stay: "Pronađi smještaj" },
+  en: { sea: "A day at sea", food: "Local food and wine", walk: "Explore the town", stay: "Find accommodation", wine: "Visit a winery", family: "Family nature discovery", shore: "Coastal nature walk" },
+  cg: { sea: "Dan na moru", food: "Lokalna hrana i vino", walk: "Upoznaj grad", stay: "Pronađi smještaj", wine: "Posjeti vinariju", family: "Porodično istraživanje prirode", shore: "Šetnja obalom" },
 };
+const themes: { id: string; title: Record<Locale,string>; description: Record<Locale,string>; steps: Activity[] }[] = [
+  { id: "fisher", title: {en:"The Fisherman’s Day",cg:"Ribarski dan"}, description:{en:"Fishing, local food and a stroll through town.",cg:"Ribolov, lokalni ručak i šetnja gradom."}, steps:["sea","food","walk"] },
+  { id: "wine", title:{en:"Sea & Wine",cg:"More i vino"},description:{en:"A morning by the sea, a meal and a winery visit.",cg:"Jutro uz more, ručak i posjeta vinariji."},steps:["shore","food","wine"] },
+  { id:"family",title:{en:"Family Adventure",cg:"Porodična avantura"},description:{en:"Discover coastal nature, enjoy a meal and explore the town.",cg:"Upoznavanje prirode obale, ručak i obilazak grada."},steps:["family","food","walk"] },
+  { id:"beyond",title:{en:"Beyond Summer",cg:"Izvan ljeta"},description:{en:"Slow coastal walks, local flavours and a comfortable stay.",cg:"Lagane šetnje obalom, lokalni ukusi i prijatan smještaj."},steps:["shore","food","stay"] },
+];
+
 export function DayPlanner({ cities, locale }: { cities: City[]; locale: Locale }) {
   const cg = locale === "cg";
   const [cityId, setCityId] = useState(cities[0]?.id ?? "");
@@ -75,6 +82,18 @@ export function DayPlanner({ cities, locale }: { cities: City[]; locale: Locale 
         </div>}
         {city.pilot && <Link href={cg ? "/?lang=cg#captains" : "/#captains"} className="text-link focus-ring mt-5 inline-flex">{cg ? "Upoznaj kapetane" : "Meet the captains"} →</Link>}
       </div>}
+      <section className="mt-9" aria-label={cg ? "Tematski planovi" : "Themed day plans"}>
+        <h2 className="text-2xl font-semibold">{cg ? "Inspiracija za tvoj dan" : "Find inspiration for your day"}</h2>
+        <p className="mt-2 text-sm leading-6 text-ink/70">{cg ? "Dodaj predloženi redosljed aktivnosti za izabranu destinaciju. Ovo su fleksibilne ideje, ne organizovane ture." : "Add a suggested sequence for your selected destination. These are flexible ideas, not organised tours."}</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {themes.map(t => <article key={t.id} className="border border-ink/15 bg-wash p-4">
+            <h3 className="font-semibold text-lg">{t.title[locale]}</h3>
+            <p className="mt-2 text-sm leading-6 text-ink/70">{t.description[locale]}</p>
+            <button type="button" disabled={!city || t.steps.every(a => stops.some(s => s.cityId === cityId && s.activity === a))} className="text-link focus-ring mt-3 text-sm disabled:opacity-50" onClick={() => {if (!city) return; setCopyStatus(""); setStops(previous => [...previous, ...t.steps.filter(a => !previous.some(s => s.cityId === city.id && s.activity === a)).map(activity => ({cityId:city.id, activity}))]);}}>{cg ? "Dodaj u moj plan" : "Add to my plan"} +</button>
+          </article>)}
+        </div>
+        <p className="mt-3 text-xs leading-6 text-ink/65">{cg ? "Provjeri da li su aktivnosti dostupne u okolini. Za posjete vinarijama unaprijed dogovori termin i bezbjedan prevoz." : "Check whether activities are available nearby. Arrange winery visits and safe transport in advance."}</p>
+      </section>
       <h2 className="mt-9 text-2xl font-semibold">{cg ? "2. Dodaj ideje za dan" : "2. Add ideas for your day"}</h2>
       <p className="mt-2 text-sm leading-6 text-ink/70">{cg ? "Ovo su predlozi aktivnosti, ne potvrđene ponude partnera. Konkretne profile dodajemo nakon dogovora i provjere." : "These are activity ideas, not confirmed partner offers. Specific listings will be added after agreement and verification."}</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
