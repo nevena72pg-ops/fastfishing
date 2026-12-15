@@ -1,5 +1,7 @@
 import Link from "next/link";
-import type { Captain, Destination, Story } from "@/content/home";
+import type { Destination, Story } from "@/content/home";
+import type { PublicCaptain } from "@/lib/public-captains";
+import { CaptainTrip } from "@/components/captain-trip";
 import { localise, type Locale } from "@/content/i18n";
 import { ArrowIcon, VerifiedIcon } from "@/components/icons";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
@@ -7,7 +9,7 @@ import { CaptainDecemberCalendar } from "@/components/captain-december-calendar"
 
 type CaptainCardProps = {
   actionLabel: string;
-  captain: Captain;
+  captain: PublicCaptain;
   locale: Locale;
   verifiedLabel: string;
 };
@@ -62,6 +64,7 @@ export function CaptainCard({ captain, locale, verifiedLabel }: CaptainCardProps
         </div>
         <p className="mt-4 text-[0.97rem] leading-7 text-ink/76">{localise(captain.introduction, locale)}</p>
         {captain.languages ? <p className="mt-4 text-xs tracking-wide text-ink/55">{localise(captain.languages, locale)}</p> : null}
+        {captain.trip && <CaptainTrip trip={captain.trip} locale={locale} compact />}
         <Link className="text-link focus-ring mt-6 inline-flex items-center gap-2" href={inquiryHref}>
           {inquiryLabel} <ArrowIcon className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
