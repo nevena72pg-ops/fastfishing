@@ -6,6 +6,7 @@ import { locales, localise, resolveLocale } from "@/content/i18n";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { CaptainTrip } from "@/components/captain-trip";
 import { CaptainDecemberCalendar } from "@/components/captain-december-calendar";
 
 type Props = { params: Promise<{ slug: string }>; searchParams?: Promise<{ lang?: string | string[] }> };
@@ -48,6 +49,7 @@ export default async function CaptainProfile({ params, searchParams }: Props) {
           {captain.location && <p className="mt-3 font-medium">{localise(captain.location, locale)}</p>}
           <p className="mt-5 text-lg leading-8 text-ink/75">{localise(captain.introduction, locale)}</p>
           {captain.languages && <p className="mt-3 text-sm">{localise(captain.languages, locale)}</p>}
+          {captain.trip && <CaptainTrip trip={captain.trip} locale={locale} />}
           <section className="mt-8 border border-ink/15 bg-wash p-5">
             <h2 className="text-xl font-semibold">{cg ? "Dogovori dan na moru" : "Arrange your day at sea"}</h2>
             <p className="mt-3 leading-7 text-ink/70">{cg ? "Pitaj kapetana o mjestu polaska, trajanju, cijeni, broju gostiju, opremi i dozvolama. Dostupnost i uslovi potvrđuju se direktno, prema vremenu i stanju mora." : "Ask the captain about departure point, duration, price, group size, equipment and permits. Availability and conditions are confirmed directly, subject to weather and sea conditions."}</p>
