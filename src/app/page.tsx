@@ -4,7 +4,8 @@ import { CaptainCard, DestinationCard, StoryCard } from "@/components/home-cards
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { captains, destinations, getHomeCopy, seaPractices, stories } from "@/content/home";
+import { destinations, getHomeCopy, seaPractices, stories } from "@/content/home";
+import { loadPublicCaptains } from "@/lib/public-captains";
 import { locales, localise, resolveLocale } from "@/content/i18n";
 
 type HomePageProps = {
@@ -15,6 +16,7 @@ type HomePageProps = {
 
 export default async function HomePage({ searchParams }: HomePageProps) {
   const params = await searchParams;
+  const captains = await loadPublicCaptains();
   const locale = resolveLocale(params?.lang);
   const copy = getHomeCopy(locale);
   const htmlLang = locales[locale].htmlLang;
