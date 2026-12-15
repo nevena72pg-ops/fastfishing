@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { captains } from "@/content/home";
+import { loadPublicCaptains } from "@/lib/public-captains";
 import { locales, localise, resolveLocale } from "@/content/i18n";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
 import { SiteHeader } from "@/components/site-header";
@@ -10,14 +10,12 @@ import { CaptainDecemberCalendar } from "@/components/captain-december-calendar"
 
 type Props = { params: Promise<{ slug: string }>; searchParams?: Promise<{ lang?: string | string[] }> };
 
-export function generateStaticParams() {
-  return captains.flatMap(c => c.slug ? [{ slug: c.slug }] : []);
-}
+
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug } = await params;
   const locale = resolveLocale((await searchParams)?.lang);
-  const captain = captains.find(c => c.slug === slug);
+  const captain = (await loadPublicCaptains()).find(c => c.slug === slug);
   if (!captain || !captain.introduction) return {};
   const title = localise(captain.name, locale) + " | FishWithLocals";
   const description = localise(captain.introduction, locale);
@@ -33,7 +31,7 @@ export default async function CaptainProfile({ params, searchParams }: Props) {
   const { slug } = await params;
   const locale = resolveLocale((await searchParams)?.lang);
   const cg = locale === "cg";
-  const captain = captains.find(c => c.slug === slug);
+  const captain = (await loadPublicCaptains()).find(c => c.slug === slug);
   if (!captain || !captain.image || !captain.introduction) notFound();
   const name = localise(captain.name, locale);
   const inquiryHref = "/inquiry?captain=" + encodeURIComponent(name) + (cg ? "&lang=cg" : "");
