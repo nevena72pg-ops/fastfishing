@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
+import { seoMetadata } from "@/lib/seo";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { DayPlanner } from "@/components/day-planner";
 import { destinations } from "@/content/home";
 import { locales, localise, resolveLocale } from "@/content/i18n";
 
-export const metadata: Metadata = {
-  title: "Plan your day on the Montenegro coast | FishWithLocals",
-  description: "Explore coastal destinations and build your own flexible day at sea and on shore.",
-};
+export async function generateMetadata({ searchParams }: { searchParams?: Promise<{ lang?: string | string[] }> }): Promise<Metadata> {
+  const locale = resolveLocale((await searchParams)?.lang);
+  return seoMetadata({
+    path: "/plan",
+    locale,
+    title: locale === "cg" ? "Isplanirajte dan na crnogorskoj obali | FishWithLocals" : "Plan Your Day on the Montenegro Coast | FishWithLocals",
+    description: locale === "cg"
+      ? "Istražite destinacije, ribolov i lokalna iskustva na crnogorskoj obali i napravite sopstveni plan."
+      : "Explore coastal destinations, fishing and local experiences to plan a flexible day in Montenegro.",
+  });
+}
 
 export default async function PlanPage({ searchParams }: { searchParams?: Promise<{ lang?: string | string[] }> }) {
   const locale = resolveLocale((await searchParams)?.lang);

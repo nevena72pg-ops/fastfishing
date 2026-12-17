@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
+import { seoMetadata } from "@/lib/seo";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
 import { resolveLocale, locales } from "@/content/i18n";
 
-export const metadata: Metadata = {
-  title: "Brand Partnerships | FishWithLocals",
-  description: "Authentic fishing content, field testing and commercial partnerships on the Adriatic coast of Montenegro.",
-};
+export async function generateMetadata({ searchParams }: { searchParams?: Promise<{lang?: string | string[]}> }): Promise<Metadata> {
+  const locale = resolveLocale((await searchParams)?.lang);
+  return seoMetadata({
+    path: "/partnerships",
+    locale,
+    title: locale === "cg" ? "Sponzorstva i saradnja sa brendovima | FishWithLocals" : "Marine Brand Partnerships in Montenegro | FishWithLocals",
+    description: locale === "cg"
+      ? "Autentični sadržaji, terenska testiranja ribolovne i nautičke opreme i saradnja sa lokalnim kapetanima na Jadranu."
+      : "Partner with local fishing captains in Montenegro for authentic marine content, equipment field tests and Adriatic brand storytelling.",
+  });
+}
 
 const copy = {
   en: {
