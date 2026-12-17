@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { seoMetadata } from "@/lib/seo";
 import { ArrowIcon } from "@/components/icons";
 import { GuestSeaLogForm } from "@/components/guest-sea-log-form";
 import { SiteFooter } from "@/components/site-footer";
@@ -11,6 +13,18 @@ type SeaLogPageProps = {
     lang?: string | string[];
   }>;
 };
+
+export async function generateMetadata({ searchParams }: SeaLogPageProps): Promise<Metadata> {
+  const locale = resolveLocale((await searchParams)?.lang);
+  return seoMetadata({
+    path: "/sea-log",
+    locale,
+    title: locale === "cg" ? "Dnevnik mora | FishWithLocals" : "Adriatic Sea Log | FishWithLocals",
+    description: locale === "cg"
+      ? "Prijavite opažanja o morskim vrstama, otpadu i promjenama u Jadranu uz fotografiju i lokaciju."
+      : "Report Adriatic marine wildlife, unusual species and marine litter sightings with photos and locations.",
+  });
+}
 
 export default async function SeaLogPage({ searchParams }: SeaLogPageProps) {
   const params = await searchParams;
