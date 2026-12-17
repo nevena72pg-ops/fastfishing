@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { seoMetadata } from "@/lib/seo";
 import { ArrowIcon } from "@/components/icons";
 import { CaptainCard, DestinationCard, StoryCard } from "@/components/home-cards";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
@@ -12,6 +14,18 @@ type HomePageProps = {
     lang?: string | string[];
   }>;
 };
+
+export async function generateMetadata({ searchParams }: HomePageProps): Promise<Metadata> {
+  const locale = resolveLocale((await searchParams)?.lang);
+  return seoMetadata({
+    path: "/",
+    locale,
+    title: locale === "cg" ? "Ribolov i lokalna iskustva u Crnoj Gori | FishWithLocals" : "Fishing in Montenegro with Local Captains | FishWithLocals",
+    description: locale === "cg"
+      ? "Upoznajte lokalne kapetane u Baru i Budvi, istražite ribolov i autentična iskustva na crnogorskom primorju. Direktan kontakt, bez provizije platforme."
+      : "Explore local fishing experiences in Bar and Budva, Montenegro. Meet local captains and contact them directly, without a platform booking commission.",
+  });
+}
 
 export default async function HomePage({ searchParams }: HomePageProps) {
   const params = await searchParams;
