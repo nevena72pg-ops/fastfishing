@@ -16,7 +16,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: guide.seoTitle,
     description: guide.description,
-    robots: { index: false, follow: false },
+    robots: process.env.VERCEL_ENV === "production" && process.env.FWL_GUIDES_PUBLISHED === "true" ? { index: true, follow: true } : { index: false, follow: false },
+    alternates: { canonical: `https://fishwithlocals.me/guides/${guide.slug}` },
     openGraph: {
       type: "article",
       title: guide.seoTitle,
