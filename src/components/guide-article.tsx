@@ -57,11 +57,12 @@ export function GuideArticle({ guide, other }: { guide: Guide; other: Guide }) {
         </nav>
         <header className="max-w-4xl pb-10 pt-10 md:pb-14">
           <p className="eyebrow text-rust">Montenegro fishing guides · 2027</p>
-          <h1 className="section-title mt-5">{guide.title}</h1>
+          <h1 className="section-title mt-5 break-words">{guide.title}</h1>
           <p className="mt-6 text-sm leading-7 text-ink/65">{guide.byline}</p>
         </header>
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
+        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
           <article className="min-w-0">
+            <div className="mb-7 border-l-2 border-rust pl-4 text-sm leading-7 text-ink/75">Ready to explore? <Link href="/#captains" className="text-link focus-ring font-semibold underline underline-offset-4">Explore local captains</Link> and ask about dates and guest permits directly.</div>
             <ArticleBody body={guide.body} />
             <section className="mt-16 border-t border-ink/15 pt-10" aria-labelledby="guide-faq-title">
               <h2 id="guide-faq-title" className="font-serif text-3xl tracking-tight">Frequently asked questions</h2>
@@ -85,8 +86,8 @@ export function GuideArticle({ guide, other }: { guide: Guide; other: Guide }) {
               <p className="eyebrow text-rust">Plan your trip</p>
               <h2 className="mt-4 text-2xl font-semibold">Talk to a local captain</h2>
               <p className="mt-4 text-sm leading-7 text-ink/75">Discuss your dates, group size, fishing interests, guest permits and weather terms with the provider. An inquiry is not a booking.</p>
-              <Link href="/captains/feta" className="button-primary focus-ring mt-6 inline-flex w-full justify-center">View a captain profile →</Link>
-              <Link href="/#captains" className="text-link focus-ring mt-5 inline-block text-sm">Explore local captains</Link>
+              <Link href="/#captains" className="button-primary focus-ring mt-6 inline-flex w-full justify-center">Explore local captains →</Link>
+              <Link href="/plan" className="text-link focus-ring mt-5 inline-block text-sm">Plan your day</Link>
               <p className="mt-4 text-xs leading-6 text-ink/60">FishWithLocals does not take bookings, deposits or trip payments.</p>
             </div>
           </aside>
