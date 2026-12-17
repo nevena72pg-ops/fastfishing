@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { guides } from "@/content/guides";
 import { seoMetadata } from "@/lib/seo";
 import { ArrowIcon } from "@/components/icons";
 import { CaptainCard, DestinationCard, StoryCard } from "@/components/home-cards";
@@ -207,6 +208,17 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               </div>
               <p className="max-w-xl text-lg leading-8 text-ink/70">{copy.stories.body}</p>
             </div>
+            {(process.env.VERCEL_ENV !== "production" || process.env.FWL_GUIDES_PUBLISHED === "true") && (
+              <div className="mt-10 grid gap-4 sm:grid-cols-2">
+                {guides.map((guide) => (
+                  <Link key={guide.slug} href={`/guides/${guide.slug}`} className="focus-ring block min-w-0 border border-ink/15 bg-canvas p-6 hover:border-ink/40">
+                    <p className="eyebrow text-rust">Fishing guides · 2027</p>
+                    <h3 className="mt-3 break-words text-xl font-semibold text-ink">{guide.title}</h3>
+                    <span className="text-link mt-4 inline-block text-sm">Read the guide →</span>
+                  </Link>
+                ))}
+              </div>
+            )}
             <div className="mt-14">
               <StoryCard actionLabel={copy.stories.action} featured locale={locale} story={stories[0]} />
               <div className="mt-16 grid gap-14 border-t border-ink/15 pt-10 md:grid-cols-2 md:gap-8">
