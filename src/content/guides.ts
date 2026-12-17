@@ -127,10 +127,6 @@ export const guides: Guide[] = [
         "url": "https://www.sluzbenilist.me/propisi/394977"
       },
       {
-        "label": "official South Adriatic marine forecast",
-        "url": "https://www.meteo.co.me/page.php?id=31"
-      },
-      {
         "label": "Stari Bar",
         "url": "https://bar.travel/listing/stari-bar/"
       },
