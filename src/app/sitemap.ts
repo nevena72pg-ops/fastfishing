@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { guides } from "@/content/guides";
 
 const baseUrl = "https://fishwithlocals.me";
 
@@ -21,7 +22,7 @@ function urls(page: BilingualPath) {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return publicPages.flatMap((page) => {
+  const bilingual = publicPages.flatMap((page) => {
     const { cg, en, primary } = urls(page);
     const alternates = {
       languages: {
@@ -35,4 +36,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { url: page.defaultLanguage === "en" ? cg : en, priority: page.priority, changeFrequency: "weekly" as const, alternates },
     ];
   });
+  if (process.env.VERCEL_ENV !== "production" || process.env.FWL_GUIDES_PUBLISHED !== "true") return bilingual;
+  return [...bilingual, ...guides.map((guide) => ({
+    url: `${baseUrl}/guides/${guide.slug}`,
+    priority: 0.7,
+    changeFrequency: "monthly" as const,
+  }))];
 }
