@@ -7,12 +7,18 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      // Exact paths and descendants; /captains remains public.
+      // /inquiry is a public form: allow crawling so its noindex header can be read.
+      // Disallow is crawl guidance only; authentication must protect private content.
       disallow: [
-        "/admin",
+        "/admin$",
+        "/admin/",
+        "/api$",
         "/api/",
+        "/captain$",
         "/captain/",
+        "/conversation$",
         "/conversation/",
-        "/inquiry",
       ],
     },
     sitemap: `${baseUrl}/sitemap.xml`,

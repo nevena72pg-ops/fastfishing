@@ -6,7 +6,6 @@ export const metadata: Metadata = {
   applicationName: "FishWithLocals",
   title: "FishWithLocals — Local fishing experiences in Montenegro",
   description: "Discover local captains, coastal fishing and authentic experiences in Montenegro. Contact hosts directly, with no platform booking commission.",
-  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
