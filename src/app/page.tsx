@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { guides } from "@/content/guides";
 import { seoMetadata } from "@/lib/seo";
 import { ArrowIcon } from "@/components/icons";
 import { CaptainCard, DestinationCard, StoryCard } from "@/components/home-cards";
