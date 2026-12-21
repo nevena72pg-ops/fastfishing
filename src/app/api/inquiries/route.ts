@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
+import { CAPTAIN_PUBLICATION_PAUSED } from "@/lib/captain-publication";
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -72,6 +73,13 @@ async function insertInquiry(payload: Record<string, unknown>) {
 }
 
 export async function POST(request: Request) {
+  if (CAPTAIN_PUBLICATION_PAUSED) {
+    return NextResponse.json(
+      { error: "Captain trip inquiries are temporarily paused.", code: "CAPTAIN_TRIPS_PAUSED" },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
     return NextResponse.json({ error: "Inquiry storage is not configured yet." }, { status: 503 });
   }

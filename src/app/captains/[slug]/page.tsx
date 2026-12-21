@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { CaptainDecemberCalendar } from "@/components/captain-december-calendar";
 
 import { captainServiceHeaders } from "@/lib/captain-session";
+import { CAPTAIN_PUBLICATION_PAUSED, captainPublicationPauseCopy } from "@/lib/captain-publication";
 
 type TripDetails = {
   departure_port: string;
@@ -100,7 +101,8 @@ export default async function CaptainProfile({ params, searchParams }: Props) {
   if (!captain || !captain.image || !captain.introduction) notFound();
   const name = localise(captain.name, locale);
   const inquiryHref = "/inquiry?captain=" + encodeURIComponent(name) + (cg ? "&lang=cg" : "");
-  const trip = slug === "feta" ? await loadFetaTrip() : null;
+  const trip = !CAPTAIN_PUBLICATION_PAUSED && slug === "feta" ? await loadFetaTrip() : null;
+  const pauseCopy = captainPublicationPauseCopy(locale);
   return <>
     <a className="skip-link" href="#main-content">{cg ? "Preskoči na sadržaj" : "Skip to content"}</a>
     <SiteHeader locale={locale} languageBasePath={"/captains/" + slug} />
@@ -109,11 +111,17 @@ export default async function CaptainProfile({ params, searchParams }: Props) {
       <div className="mt-8 grid gap-8 md:grid-cols-2 md:items-start">
         <PhotoPlaceholder className="aspect-[4/5]" image={{ src: captain.image.src, alt: localise(captain.image.alt, locale), objectPosition: captain.image.objectPosition }} label={localise(captain.imageLabel, locale)} tone={captain.tone} priority sizes="(min-width: 768px) 45vw, 100vw" />
         <div>
-          <p className="eyebrow">{cg ? "Upoznaj kapetana" : "Meet your captain"} · Montenegro</p>
+          <p className="eyebrow">{cg ? "Upoznaj kapetana" : CAPTAIN_PUBLICATION_PAUSED ? "Meet the captain" : "Meet your captain"} · Montenegro</p>
           <h1 className="section-title mt-4">{name}</h1>
           {captain.location && <p className="mt-3 font-medium">{localise(captain.location, locale)}</p>}
           <p className="mt-5 text-lg leading-8 text-ink/75">{localise(captain.introduction, locale)}</p>
           {captain.languages && <p className="mt-3 text-sm">{localise(captain.languages, locale)}</p>}
+          {CAPTAIN_PUBLICATION_PAUSED ? (
+            <section className="mt-8 border border-ink/15 bg-wash p-5">
+              <h2 className="text-xl font-semibold">{pauseCopy.title}</h2>
+              <p className="mt-3 leading-7 text-ink/70">{pauseCopy.body}</p>
+            </section>
+          ) : <>
           {trip && <FetaTrip trip={trip} cg={cg} />}
           <section className="mt-8 border border-ink/15 bg-wash p-5">
             <h2 className="text-xl font-semibold">{cg ? "Dogovori dan na moru" : "Arrange your day at sea"}</h2>
@@ -122,6 +130,7 @@ export default async function CaptainProfile({ params, searchParams }: Props) {
             <p className="mt-3 text-xs text-ink/65">{cg ? "Upit nije rezervacija. Platforma ne naplaćuje proviziju." : "An inquiry is not a booking. No platform commission."}</p>
           </section>
           <CaptainDecemberCalendar captain={name} locale={locale} />
+          </>}
           <Link className="text-link focus-ring mt-8 inline-flex" href={cg ? "/plan?lang=cg" : "/plan"}>{cg ? "Isplaniraj svoj dan na obali" : "Plan your day on the coast"} →</Link>
         </div>
       </div>
