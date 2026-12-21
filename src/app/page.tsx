@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { captains, destinations, getHomeCopy, seaPractices, stories } from "@/content/home";
 import { locales, localise, resolveLocale } from "@/content/i18n";
+import { CAPTAIN_PUBLICATION_PAUSED, captainPublicationPauseCopy } from "@/lib/captain-publication";
 
 type HomePageProps = {
   searchParams?: Promise<{
@@ -145,6 +146,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             </div>
             <div className="max-w-xl">
               <p className="text-lg leading-8 text-ink/70">{copy.captains.body}</p>
+              {CAPTAIN_PUBLICATION_PAUSED && <p className="mt-4 text-sm leading-6 text-ink/70">{captainPublicationPauseCopy(locale).body}</p>}
             </div>
           </div>
           <div className="mt-14 grid gap-14 md:grid-cols-2 md:gap-8">

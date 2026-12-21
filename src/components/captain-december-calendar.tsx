@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Locale } from "@/content/i18n";
+import { CAPTAIN_PUBLICATION_PAUSED } from "@/lib/captain-publication";
 
 /**
  * December 2026 is open for *inquiries* for Feta and Baćko.
@@ -7,6 +8,8 @@ import type { Locale } from "@/content/i18n";
  * The calendar automatically disappears after the month has passed.
  */
 export function CaptainDecemberCalendar({ captain, locale }: { captain: string; locale: Locale }) {
+  if (CAPTAIN_PUBLICATION_PAUSED) return null;
+
   const today = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Europe/Podgorica",
     year: "numeric",

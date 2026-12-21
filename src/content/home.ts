@@ -1,4 +1,5 @@
 import type { Locale, LocalisedText } from "@/content/i18n";
+import { CAPTAIN_PUBLICATION_PAUSED } from "@/lib/captain-publication";
 
 export type PhotoTone = "sea" | "harbour" | "sand" | "dusk" | "olive" | "stone";
 
@@ -78,8 +79,8 @@ export const homeCopy = {
     },
     hero: {
       eyebrow: "Bar & Budva · Montenegro",
-      heading: "Choose the captain who knows the sea.",
-      body: "Meet local captains we know personally. Learn how they fish, teach, cook and care for these waters—then speak with them directly.",
+      heading: CAPTAIN_PUBLICATION_PAUSED ? "Meet the captains who know the sea." : "Choose the captain who knows the sea.",
+      body: CAPTAIN_PUBLICATION_PAUSED ? "Meet local captains we know personally. Learn how they fish, teach, cook and care for these waters." : "Meet local captains we know personally. Learn how they fish, teach, cook and care for these waters—then speak with them directly.",
       primaryAction: "Meet the Captains",
       barAction: "Explore Bar",
       budvaAction: "Explore Budva",
@@ -99,14 +100,14 @@ export const homeCopy = {
       body: "A photograph of a boat tells very little about the captain at the helm. We meet every captain, check what matters and write each profile from a real conversation.",
       steps: [
         ["01", "We meet", "Time in the marina, on the boat and in conversation comes before publication."],
-        ["02", "We verify", "Identity, vessel, safety, experience and public claims are checked and reviewed."],
-        ["03", "You speak directly", "FishWithLocals makes the introduction. Captain and guest decide together what feels right."],
+        ["02", "We verify", CAPTAIN_PUBLICATION_PAUSED ? "Identity, vessel, safety, experience and supporting documentation must be reviewed before offers are activated." : "Identity, vessel, safety, experience and public claims are checked and reviewed."],
+        ["03", "You speak directly", CAPTAIN_PUBLICATION_PAUSED ? "Once offers are activated, FishWithLocals will make the introduction. Captain and guest will decide together what feels right." : "FishWithLocals makes the introduction. Captain and guest decide together what feels right."],
       ],
     },
     captains: {
       eyebrow: "Captains at the helm",
       heading: "Meet the captains",
-      body: "Choose a captain whose temperament, knowledge and way of sharing the sea feel right for you.",
+      body: CAPTAIN_PUBLICATION_PAUSED ? "Discover the people, local knowledge and stories behind our captain profiles." : "Choose a captain whose temperament, knowledge and way of sharing the sea feel right for you.",
       note: "Prototype profiles: names, words and photographs will be replaced after real conversations and verification.",
       verified: "Verified profile",
       action: "Meet the Captain",
@@ -191,8 +192,8 @@ export const homeCopy = {
     },
     invitation: {
       eyebrow: "A conversation, not a checkout",
-      heading: "Find the captain you would like to spend a day with.",
-      body: "Take your time. Read their stories. When a captain feels right, start a direct conversation about the day.",
+      heading: CAPTAIN_PUBLICATION_PAUSED ? "Meet the captains and hear their stories." : "Find the captain you would like to spend a day with.",
+      body: CAPTAIN_PUBLICATION_PAUSED ? "Take your time. Read their stories and discover the local waters." : "Take your time. Read their stories. When a captain feels right, start a direct conversation about the day.",
       action: "Meet the Captains",
     },
   },
@@ -222,8 +223,8 @@ export const homeCopy = {
     },
     hero: {
       eyebrow: "Bar i Budva · Crna Gora",
-      heading: "Izaberi kapetana koji poznaje more.",
-      body: "Upoznaj lokalne kapetane koje lično poznajemo. Saznaj kako pecaju, prenose znanje, spremaju hranu i brinu o moru — a onda razgovaraj direktno sa njima.",
+      heading: CAPTAIN_PUBLICATION_PAUSED ? "Upoznaj kapetane koji poznaju more." : "Izaberi kapetana koji poznaje more.",
+      body: CAPTAIN_PUBLICATION_PAUSED ? "Upoznaj lokalne kapetane koje lično poznajemo. Saznaj kako pecaju, prenose znanje, spremaju hranu i brinu o moru." : "Upoznaj lokalne kapetane koje lično poznajemo. Saznaj kako pecaju, prenose znanje, spremaju hranu i brinu o moru — a onda razgovaraj direktno sa njima.",
       primaryAction: "Upoznaj kapetane",
       barAction: "Istraži Bar",
       budvaAction: "Istraži Budvu",
@@ -243,8 +244,8 @@ export const homeCopy = {
       body: "Fotografija broda govori vrlo malo o osobi za kormilom. Upoznajemo svakog kapetana, provjeravamo ono što je važno i pišemo svaki profil iz stvarnog razgovora.",
       steps: [
         ["01", "Upoznajemo se", "Vrijeme u marini, na brodu i u razgovoru dolazi prije objavljivanja."],
-        ["02", "Provjeravamo", "Identitet, plovilo, sigurnost, iskustvo i javne tvrdnje provjeravaju se i pažljivo pregledaju."],
-        ["03", "Razgovarate direktno", "FishWithLocals pravi uvod. Kapetan i gost zajedno odlučuju šta ima smisla za taj dan."],
+        ["02", "Provjeravamo", CAPTAIN_PUBLICATION_PAUSED ? "Identitet, plovilo, bezbjednost, iskustvo i prateća dokumentacija moraju biti provjereni prije aktiviranja ponuda." : "Identitet, plovilo, sigurnost, iskustvo i javne tvrdnje provjeravaju se i pažljivo pregledaju."],
+        ["03", "Razgovarate direktno", CAPTAIN_PUBLICATION_PAUSED ? "Nakon aktiviranja ponuda, FishWithLocals će omogućiti direktan kontakt. Kapetan i gost zajedno će odlučiti šta ima smisla za taj dan." : "FishWithLocals pravi uvod. Kapetan i gost zajedno odlučuju šta ima smisla za taj dan."],
       ],
     },
     captains: {
@@ -335,8 +336,8 @@ export const homeCopy = {
     },
     invitation: {
       eyebrow: "Razgovor, ne plaćanje na brzinu",
-      heading: "Pronađi kapetana sa kojim bi volio da provedeš dan.",
-      body: "Uzmi vrijeme. Pročitaj njihove priče. Kada pronađeš kapetana koji ti odgovara, razgovaraj direktno sa njim.",
+      heading: CAPTAIN_PUBLICATION_PAUSED ? "Upoznaj kapetane i njihove priče." : "Pronađi kapetana sa kojim bi volio da provedeš dan.",
+      body: CAPTAIN_PUBLICATION_PAUSED ? "Pročitaj njihove priče i upoznaj lokalne vode." : "Uzmi vrijeme. Pročitaj njihove priče. Kada pronađeš kapetana koji ti odgovara, razgovaraj direktno sa njim.",
       action: "Upoznaj kapetane",
     },
   },

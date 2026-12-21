@@ -4,6 +4,7 @@ import { localise, type Locale } from "@/content/i18n";
 import { ArrowIcon, VerifiedIcon } from "@/components/icons";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
 import { CaptainDecemberCalendar } from "@/components/captain-december-calendar";
+import { CAPTAIN_PUBLICATION_PAUSED } from "@/lib/captain-publication";
 
 type CaptainCardProps = {
   actionLabel: string;
@@ -29,9 +30,9 @@ export function CaptainCard({ captain, locale, verifiedLabel }: CaptainCardProps
           <h3 className="max-w-[13ch] font-serif text-4xl leading-tight tracking-tight text-ink/78">{name}</h3>
         </div>
         <div className="pt-5">
-          <Link className="text-link focus-ring inline-flex items-center gap-2" href={inquiryHref}>
+          {!CAPTAIN_PUBLICATION_PAUSED && <Link className="text-link focus-ring inline-flex items-center gap-2" href={inquiryHref}>
             {inquiryLabel} <ArrowIcon className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
+          </Link>}
         </div>
       </article>
     );
@@ -56,17 +57,17 @@ export function CaptainCard({ captain, locale, verifiedLabel }: CaptainCardProps
             {captain.location ? <p className="eyebrow">{localise(captain.location, locale)}</p> : null}
             <h3 className="mt-2 font-serif text-3xl tracking-tight text-ink">{captain.slug ? <Link className="focus-ring hover:underline" href={"/captains/" + captain.slug + (locale === "cg" ? "?lang=cg" : "")}>{name}</Link> : name}</h3>
           </div>
-          <span className="mt-1 inline-flex items-center gap-1.5 whitespace-nowrap text-[0.68rem] uppercase tracking-[0.12em] text-ink/60">
+          {!CAPTAIN_PUBLICATION_PAUSED && <span className="mt-1 inline-flex items-center gap-1.5 whitespace-nowrap text-[0.68rem] uppercase tracking-[0.12em] text-ink/60">
             <VerifiedIcon className="size-4" /> {verifiedLabel}
-          </span>
+          </span>}
         </div>
         <p className="mt-4 text-[0.97rem] leading-7 text-ink/76">{localise(captain.introduction, locale)}</p>
         {captain.languages ? <p className="mt-4 text-xs tracking-wide text-ink/55">{localise(captain.languages, locale)}</p> : null}
-        <Link className="text-link focus-ring mt-6 inline-flex items-center gap-2" href={inquiryHref}>
+        {!CAPTAIN_PUBLICATION_PAUSED && <Link className="text-link focus-ring mt-6 inline-flex items-center gap-2" href={inquiryHref}>
           {inquiryLabel} <ArrowIcon className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
-        </Link>
+        </Link>}
         {captain.slug && <Link className="text-link focus-ring mt-3 block" href={"/captains/" + captain.slug + (locale === "cg" ? "?lang=cg" : "")}>{locale === "cg" ? "Pogledaj profil kapetana" : "View captain profile"} →</Link>}
-        <CaptainDecemberCalendar captain={name} locale={locale} />
+        {!CAPTAIN_PUBLICATION_PAUSED && <CaptainDecemberCalendar captain={name} locale={locale} />}
       </div>
     </article>
   );
