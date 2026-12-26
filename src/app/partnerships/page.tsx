@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
@@ -72,7 +73,7 @@ export default async function PartnershipsPage({ searchParams }: { searchParams?
             <h1 className="mt-5 max-w-[13ch] font-serif text-[clamp(3rem,6vw,6rem)] leading-[0.98] tracking-[-0.05em]">{t.title}</h1>
             <p className="mt-6 text-xl font-semibold">{t.subtitle}</p>
             <p className="mt-4 max-w-xl text-lg leading-8 text-ink/72">{t.intro}</p>
-            <a className="button-primary focus-ring mt-8" href="#partner-contact">{t.cta} →</a>
+            <div className="mt-8 flex flex-wrap gap-3"><a className="button-primary focus-ring" href="#partner-contact">{t.cta} →</a><Link className="button-secondary focus-ring" href={locale === "cg" ? "/equipment-lab?lang=cg" : "/equipment-lab"}>Equipment Lab →</Link></div>
           </div>
           <PhotoPlaceholder className="aspect-[4/3]" image={{src:"/images/home/experience-bar-stap-penudlanje.jpg",alt:t.photo}} label={t.photo} tone="sea" priority sizes="(min-width: 1024px) 48vw, 100vw" />
         </section>
